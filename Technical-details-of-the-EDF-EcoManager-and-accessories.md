@@ -55,7 +55,7 @@ ping from EcoManager to plug A
 46 55 10 00 01 00 50 53 00 00 4F
 ```
  
-and a reply from plug A about
+and a reply from plug A
 ```
 52 55 10 00 01 00 41 4B 00 00 4F
 ```
