@@ -1,7 +1,7 @@
    
 #Introduction
 
-Current Cost designed and manufacture a range of "EcoManager" energy monitors for the utility company EDF.
+[Current Cost](http://www.currentcost.com/) designed and manufacture a range of ["EcoManager"](http://www.edfenergy.com/products-services/for-your-home/ecomanager/) energy monitors for the utility company [EDF](http://www.edfenergy.com/).
 
 ##EDF Wireless Transmitter Plug (aka EDF IAM)
 These are very similar to Current Cost IAMs except for several vital differences:
