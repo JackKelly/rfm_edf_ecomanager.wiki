@@ -82,3 +82,6 @@ and a reply from plug B
 See [this post by kevinT on homeautomationhub.com](http://www.homeautomationhub.com/content/edf-eco-manager#comment-2057) for a detailed explanation of what's compatible with what.
 
 #External links
+
+* ["Eco Manager Teardown and help identify RF" forum thread on JeeLabs](http://forum.jeelabs.net/node/661)
+* [Jack Kelly's notes on pinging an EDF IAM](http://jack-kelly.com/success_pinging_edf_iam_and_receiving_response)
