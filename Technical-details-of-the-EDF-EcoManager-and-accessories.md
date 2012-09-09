@@ -42,7 +42,7 @@ Here's an example 11-byte payload:
 
 * The ID is somewhere within bytes 0-7
 * Bytes 8 and 9 appear to be involved in communicating the measured watts value. Byte 9 is the most significant byte whilst byte 8 is the least significant byte.
-* Byte 10 is always 0x53 when the EDF IAM turns on and 0x4F when it turns off.
+* Byte 10 is always 0x53 when the EDF IAM turns on and 0x4F when it turns off - IE bit 2 indicates the state of the IAM switch.
 
 ##Pinging an EDF IAM
 
