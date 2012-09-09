@@ -5,9 +5,9 @@ baseband bandwidth = 67 kHz <br/>
 The RF module use FSK modulation.
 
 == Air interface ==
-Each packet that is transmitted is prefixed by a preamble byte and a sync word. This is to help to receiver to lock onto the signal and to identify a valid transmission. Failure to include them means the receiver won't see your packet! The preamble pattern is an alternating bit pattern of either 0x55 or 0xAA. The sync word is fixed at 0x2DD4. 
+Each packet that is transmitted is prefixed by a preamble byte and a sync word. This is to help to receiver to lock onto the signal and to identify a valid transmission. Failure to include them means the receiver won't see your packet! The preamble pattern is an alternating bit pattern of either 0x55 or 0xAA. The sync word is fixed at 0x2DD4.  <br/>
 
-The remaining data is transmitted with standard manchester encoding. 
+The remaining data is transmitted with standard manchester encoding. Thus a total of 19 bytes (3 preamble/header, 16 manchester encoded data) are transmitted. It is unknown why manchester encoding is used, as the RF modules deal with clock recovery themselves.
 
 == Data packet construction ==
 Prior to manchester encoding, the data packet consists of 8 bytes of data. Currently only the format of electricity indications is known. The EnviR screen has indicators for electricity, gas, oil and water.
