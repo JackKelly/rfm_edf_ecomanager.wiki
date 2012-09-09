@@ -1,7 +1,7 @@
 == Radio Frequency configuration summary ==
-Nominally 433.90 MHz centre, although devices aren't well calibrated.
-Data rate of 3.918 kbps 
-baseband bandwidth = 67 kHz
+Nominally 433.90 MHz centre, although devices aren't well calibrated. <br/>
+Data rate of 3.918 kbps  <br/>
+baseband bandwidth = 67 kHz <br/>
 The RF module use FSK modulation.
 
 == Air interface ==
