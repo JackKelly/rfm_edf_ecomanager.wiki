@@ -25,6 +25,10 @@ The packet consists of a nibble of flag information, and three nibbles of addres
 |Pairing request - set when unit is in pairing mode
 |-
 |0
+|6
+|Data sensor indicator, set to zero
+|-
+|0
 |6-4
 |Unknown
 |-
@@ -71,4 +75,57 @@ The packet consists of a nibble of flag information, and three nibbles of addres
 |7
 |7-0
 |Data bits 7-0 of sensor 3
+|}
+
+=== Other data ===
+The packet consists of a nibble of flag information, and three nibbles of address information, followed by an unused byte, a sensor byte, and a 32bit counter value. When attempting pairing, the 32bit counter value sets the number of impulses per unit (IPU). When in normal data update mode, the 32bit counter value represents the current count. This way missed packets do not put out the total count.
+
+{|
+|Byte
+|Bit
+|Description
+|-
+|0
+|7
+|Pairing request - set when unit is in pairing mode
+|-
+|0
+|6
+|Data sensor indicator - set to 1
+|-
+|0
+|5-4
+|Unknown
+|-
+|0
+|3-0
+|Address bits 11 to 8
+|-
+|1
+|7-0
+|Address bits 7 to 0
+|-
+|2
+|7-0
+|Apparently unused
+|-
+|3
+|7-0
+|Sensor type. Valid values are: 2-Electric, 3-Gas, 4-Water
+|-
+|4
+|7-0
+|Impulse counter bits 31-24
+|-
+|5
+|7-0
+|Impulse counter bits 23-16
+|-
+|6
+|7-0
+|Impulse counter bits 15-8
+|-
+|7
+|7-0
+|Impulse counter bits 7-0
 |}
