@@ -78,7 +78,7 @@ The packet consists of a nibble of flag information, and three nibbles of addres
 |}
 
 === Other data ===
-The packet consists of a nibble of flag information, and three nibbles of address information, followed by an unused byte, a sensor byte, and a 32bit counter value. When attempting pairing, the 32bit counter value sets the number of impulses per unit (IPU). When in normal data update mode, the 32bit counter value represents the current count. This way missed packets do not put out the total count.
+The packet consists of a nibble of flag information, and three nibbles of address information, followed by an unused byte, a sensor type byte, and a 32bit counter value. When attempting pairing, the 32bit counter value sets the number of impulses per unit (IPU). When in normal data update mode, the 32bit counter value represents the current count. This way missed packets do not put out the total count.
 
 {|
 |Byte
