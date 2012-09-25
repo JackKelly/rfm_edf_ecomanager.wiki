@@ -20,12 +20,14 @@
 
 This is what is transmitted by the EcoManager and IAMs. Note that the preamble and sync word are trimmed off by the RFM receiver.
 
+(bytes are in hex unless otherwise stated)
+
 {| class="wikitable"
-| Bytes              || Description  || Function            || Contents
+| Bytes              || Description  || Function            || Contents (hex)
 |-
-| align="right" |  1 || preamble     || allow RX to lock on || 0x55
+| align="right" |  1 || preamble     || allow RX to lock on || 55
 |-
-| align="right" |  2 || sync word    || label this packet as data not noise || 0x2DD4
+| align="right" |  2 || sync word    || label this packet as data not noise || 2DD4
 |-
 | align="right" | 11 || payload data || -                   || see below
 |-
@@ -37,46 +39,36 @@ The data does not appear to be "manchesterised" (unlike the Current Cost packets
 ==== Payload ====
 
 {| class="wikitable"
-| Bytes             || Description  || Abbreviation        || Contents
+| Bytes             || Description  || Abbreviation        || Contents (hex)
 |-
-| align="right" | 1 || device class || DC                  || 0x46=Base, 0x52=IAM, 0x55=WholeHouseTX
+| align="right" | 1 || device class || DC                  || 46=Base, 52=IAM, 55=WholeHouseTX
 |-
 | align="right" | 4 || UID destination if from base, source if from IAM || UID || -
 |-
-| align="right" | 1 || -             || -                  || always 0x00
+| align="right" | 1 || -             || -                  || always 00
 |-
 | align="right" | 2 || command bytes || CMD                || see below
 |-
 | align="right" | 2 || power         || WATTS              || first byte is least significant byte
 |-
-| align="right" | 1 || output        || OP                 || for IAMs see below; for base always 4F
+| align="right" | 1 || state         || S                  || - for IAMs: 4F=off, 53=on<br/> IE bit 2 indicates the state of the IAM switch. <br/> - for base always 4F
 |-
 | align="right" | 1 || checksum      || CHK                || [http://en.wikipedia.org/wiki/Checksum#Modular_sum modular sum] on previous 11 bytes
 |}
 
 ==== Sample packets ====
 
-(bytes are in hex unless otherwise stated)
-
 {| class="wikitable"
-| DC || UID         || 00 ||  CMD  || WATTS || OP || CHK || Description
+| DC || UID         || 00 ||  CMD  || WATTS || S  || CHK || Description
 |-
 | 46 || 55 10 00 01 || 00 || 50 53 || 00 00 || 4F || 9E  || Poll state request from:base to:IAM0x55100001
 |-
-| 52 || 55 10 00 01 || 00 || 41 4B || 3E 00 || 53 || D5  || State reply from:IAM0x55100001 to:base, reading = 0x3E = 62W, output=ON
+| 52 || 55 10 00 01 || 00 || 41 4B || 3E 00 || 53 || D5  || State reply from:IAM0x55100001 to:base, <br/> reading = 0x3E = 62W, output=ON
 |-
-| 52 || 21 84 25 64 || 00 || 43 4F || 00 00 || 4F || 61  || Pairing request from:IAM0x21842564 to:base, reading = 0W, output=OFF
+| 52 || 21 84 25 64 || 00 || 43 4F || 00 00 || 4F || 61  || Pairing request from:IAM0x21842564 to:base,<br/> reading = 0W, output=OFF
 |-
 | 46 || 21 84 25 64 || 00 || 41 4B || 00 00 || 4F || 0A  || Pairing acknowledge from:base to:IAM0x21842564
 |}
-
-(top row is just the byte number)
- 00 01 02 03 04 05 06 07 08 09 10
- 52 55 10  0  3  0 41 4B  0  0 53
-
-* The ID is somewhere within bytes 0-7
-* Bytes 8 and 9 appear to be involved in communicating the measured watts value. Byte 9 is the most significant byte whilst byte 8 is the least significant byte.
-* Byte 10 is always 0x53 when the EDF IAM turns on and 0x4F when it turns off - IE bit 2 indicates the state of the IAM switch.
 
 == EDF Wireless Transmitter Plug (aka EDF IAM) ==
 These are very similar to Current Cost IAMs except for several vital differences:
