@@ -129,3 +129,17 @@ The packet consists of a nibble of flag information, and three nibbles of addres
 |7-0
 |Impulse counter bits 7-0
 |}
+
+== Whole-House transmitter ==
+
+[http://www.flickr.com/photos/37816297@N06/7930726586 <img src="http://farm9.staticflickr.com/8320/7930726586_b76f0693c5.jpg">]
+
+[http://www.flickr.com/photos/37816297@N06/7930718248/ <img src="http://farm9.staticflickr.com/8455/7930718248_2f5f8f800c.jpg">]
+
+Overview:
+* Battery powered mains clamp meter, PIC16F698 based unit with detachable clamp
+* Transmitter sends every ~6s, accompanied by flash of its LED
+
+Interestingly, the plastic external aerial is a dummy (it's just a bit of plastic):
+
+[http://www.flickr.com/photos/37816297@N06/7930676446/ <img src="http://farm9.staticflickr.com/8031/7930676446_cbf182b0eb.jpg">]
