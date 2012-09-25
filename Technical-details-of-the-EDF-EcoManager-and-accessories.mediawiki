@@ -2,17 +2,6 @@
 
 [http://www.currentcost.com/ Current Cost] designed and manufacture a range of [http://www.edfenergy.com/products-services/for-your-home/ecomanager/ "EcoManager"] energy monitors for the utility company [http://www.edfenergy.com/ EDF].
 
-== EDF Wireless Transmitter Plug (aka EDF IAM) ==
-These are very similar to Current Cost IAMs except for several vital differences:
-
-* Each EDF IAM can both send and receive (the CC IAMs can only send).
-* Each EDF IAM also has a relay to turn the appliance on or off. This relay can be activated using the manual override switch on the EDF IAM or over RF.
-* Each EDF IAM will only report its wattage when polled by the EDF EcoManager base station or when the manual override is pressed.
-* The packets appear to include a simple checksum! (The CC Transmitters don't bother with a checksum.)
-
-=== Sample rate ===
-It appears that it is possible to ping the EDF IAM as rapidly as you want but it appears that the EDF IAM only bothers to take a sample once every six seconds or so. In other words, it appears to not sample the wattage when you ping the EDF IAM but instead it asynchronously measures the wattage every six seconds or so and stores this value ready for transmission when you poll for it.
-
 == RF details ==
 
 === Radio Frequency configuration summary ===
@@ -42,7 +31,15 @@ Here's an example 11-byte payload:
 * Bytes 8 and 9 appear to be involved in communicating the measured watts value. Byte 9 is the most significant byte whilst byte 8 is the least significant byte.
 * Byte 10 is always 0x53 when the EDF IAM turns on and 0x4F when it turns off - IE bit 2 indicates the state of the IAM switch.
 
-== Pinging an EDF IAM ==
+== EDF Wireless Transmitter Plug (aka EDF IAM) ==
+These are very similar to Current Cost IAMs except for several vital differences:
+
+* Each EDF IAM can both send and receive (the CC IAMs can only send).
+* Each EDF IAM also has a relay to turn the appliance on or off. This relay can be activated using the manual override switch on the EDF IAM or over RF.
+* Each EDF IAM will only report its wattage when polled by the EDF EcoManager base station or when the manual override is pressed.
+* The packets appear to include a simple checksum! (The CC Transmitters don't bother with a checksum.)
+
+=== Pinging an EDF IAM ===
 
 The EDF IAM does not spontaneously transmit wattage data.  Instead it only transmits wattage data when polled by the EcoManager.  The delay between sending a ping and receiving a response is about 20ms.
 
@@ -59,6 +56,9 @@ ping from EcoManager to plug B
 
 and a reply from plug B
  52 55 10  0  3  0 41 4B  0  0 53
+
+=== Sample rate ===
+It appears that it is possible to ping the EDF IAM as rapidly as you want but it appears that the EDF IAM only bothers to take a sample once every six seconds or so. In other words, it appears to not sample the wattage when you ping the EDF IAM but instead it asynchronously measures the wattage every six seconds or so and stores this value ready for transmission when you poll for it.
 
 == Links to EDF Shop ==
 
