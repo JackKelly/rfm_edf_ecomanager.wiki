@@ -16,25 +16,34 @@
 * 3.918 kbps datarate
 * baseband bandwidth = 67 kHz
 
-=== Packet construction ===
+=== Packet construction for EcoManager and IAMs (not whole-house transmitter) ===
 
-Examples of packets transmitted over the air.  Note that the preamble and sync word are trimmed off by the RFM receiver.  The data does not appear to be "manchesterised" (unlike the Current Cost packets).
+This is what is transmitted by the EcoManager and IAMs. Note that the preamble and sync word are trimmed off by the RFM receiver.
 
 {| class="wikitable"
-| Bytes || Description || Function || Contents
+| Bytes              || Description  || Function            || Contents
 |-
-| align="right" | 1     || preamble || allow RX to lock on || 0x55
+| align="right" |  1 || preamble     || allow RX to lock on || 0x55
 |-
-| align="right" | 2     || sync word || label this packet as data not noise || 0x2DD4
+| align="right" |  2 || sync word    || label this packet as data not noise || 0x2DD4
 |-
-| align="right" | 11    || payload data || - || see below
+| align="right" | 11 || payload data || -                   || see below
 |-
-| align="right" | 1     || checksum || - || modular sum on 11 byte payload data
+| align="right" |  1 || checksum     || -                   || modular sum on 11 byte payload data
 |}
 
-=== Payload ===
+The data does not appear to be "manchesterised" (unlike the Current Cost packets and EDF Whole House transmitter packets).
 
-Here's an example 11-byte payload:
+==== Payload ====
+
+{| class="wikitable"
+| Bytes             || Description  || Abbreviation        || Contents
+|-
+| align="right" | 1 || Device class || DC                  || 0x46=Base, 0x52=IAM, 0x55=WholeHouseTX
+|-
+|}
+
+Here's an example 11-byte payload from an IAM:
 
 (top row is just the byte number)
  00 01 02 03 04 05 06 07 08 09 10
