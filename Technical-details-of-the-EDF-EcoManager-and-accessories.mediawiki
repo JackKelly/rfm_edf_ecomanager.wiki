@@ -217,4 +217,4 @@ See [http://www.homeautomationhub.com/content/edf-eco-manager#comment-2057 this 
 * [http://jack-kelly.com/success_pinging_edf_iam_and_receiving_response Jack Kelly's notes on pinging an EDF IAM]
 
 == Acknowledgments & thanks ==
-A huge amount of the information on this page was deduced by Matt Thorpe and Paul.  Many thanks!
+A huge amount of the information on this page was deduced by Matt Thorpe and Paul Cooper.  Many thanks!
