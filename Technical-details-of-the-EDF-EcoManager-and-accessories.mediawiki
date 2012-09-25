@@ -97,6 +97,31 @@ The data does not appear to be "manchesterised" (unlike the Current Cost packets
 |41 4B          || A K   || AcKnowledge (in response to pairing request)
 |}
 
+==== Command (CMD) values for packets from IAMs ====
+
+{| class="wikitable"
+|-
+! scope="col" | Hex (lsb/msb)
+! scope="col" | ASCII
+! scope="col" | Description
+|-
+| 41 4B || A K || AcKnowledge (send base current wattage and output state)
+|-
+| 43 4F	|| C O || Pairing request
+|}
+
+==== Power (WATTS) ====
+Measured power consumption of appliance.  First byte is least significant byte.
+Only non-zero in response packets from IAM to base (i.e. CMD=AK or CMD=CO).
+Represents the current reading as an unsigned 12-bit int, in watts of the IAM.
+Maximum possible reading (through experimentation) appears to be 0xFF0A, or 2.81kW.
+
+==== Checksum (CHK) ====
+
+The checksum byte is the [http://en.wikipedia.org/wiki/Checksum#Modular_sum modular sum] on the 11 bytes of payload data. This can be calculated by summing together the 11 bytes of payload data using a 1-byte accumulator and ignoring the overflow or, equivalently, by summing together the 11 bytes of payload data using a multi-byte int representation and taking the least significant byte, for example consider the data packet ```46   55 10 00 01   00   50 53   00 00   4F```:
+
+# Sum together data bytes (11): <code>0x46 + 0x55 + 0x10 + 0x01 + 0x50 + 0x53 + 0x4F = 0x19E</code>
+# Take LSB 8-bits: <code>0x19E & 0xFF = 0x9E == [CK]</code>
 
 ==== Sample packets ====
 
