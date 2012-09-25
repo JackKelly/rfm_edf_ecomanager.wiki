@@ -116,8 +116,8 @@ The data does not appear to be "manchesterised" (unlike the Current Cost packets
 
 ==== Power (WATTS) ====
 Measured power consumption of appliance.  First byte is least significant byte.
-Only non-zero in response packets from IAM to base (i.e. CMD=AK or CMD=CO).
-Represents the current reading as an unsigned 12-bit int, in watts of the IAM.
+Only non-zero in response packets from IAM to base (i.e. CMD=AK or CMD=CO) or when manual override switch is turned on.
+Represents the power reading as an unsigned 12-bit int, in watts of the IAM.
 Maximum possible reading (through experimentation) appears to be 0xFF0A, or 2.81kW.
 
 ==== Checksum (CHK) ====
