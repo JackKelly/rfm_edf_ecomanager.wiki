@@ -17,12 +17,12 @@ These are very similar to Current Cost IAMs except for several vital differences
 * Each EDF IAM will only report its wattage when polled by the EDF EcoManager base station.  This gives us a mechanism to avoid RF collisions.
 * The packets appear to include a simple checksum! (The CC Transmitters don't bother with a checksum.)
 
-=== Pinging an EDF IAM ===
+=== Polling an EDF IAM ===
 
-The EDF IAM does not spontaneously transmit measured power consumption.  Instead it only transmits measured power consumption when polled by the EcoManager.  The delay between sending a ping and receiving a response is about 20ms.
+The EDF IAM does not spontaneously transmit measured power consumption.  Instead it only transmits measured power consumption when polled by the EcoManager.  The delay between sending a poll request and receiving a response is about 20ms.
 
 === Sample rate ===
-It appears that it is possible to ping the EDF IAM as rapidly as you want but it appears that the EDF IAM only bothers to take a sample once every six seconds or so. In other words, it appears to not sample the wattage when you ping the EDF IAM but instead it asynchronously measures the wattage every six seconds or so and stores this value ready for transmission when you poll for it.
+It appears that it is possible to poll the EDF IAM as rapidly as you want but it appears that the EDF IAM only bothers to take a sample once every six seconds or so. In other words, it appears to not sample the wattage when you ping the EDF IAM but instead it asynchronously measures the wattage every six seconds or so and stores this value ready for transmission when you poll for it.
 
 == RF details ==
 
