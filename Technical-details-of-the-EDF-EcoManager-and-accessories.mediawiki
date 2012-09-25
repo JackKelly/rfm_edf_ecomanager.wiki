@@ -23,13 +23,13 @@ Examples of packets transmitted over the air.  Note that the preamble and sync w
 {| class="wikitable"
 | Bytes || Description || Function || Contents
 |-
-| 1     || preamble || allow RX to lock on || 0x55
+| align="right" | 1     || preamble || allow RX to lock on || 0x55
 |-
-| 2     || sync word || label this packet as data not noise || 0x2DD4
+| align="right" | 2     || sync word || label this packet as data not noise || 0x2DD4
 |-
-| 11    || payload data || - || see below
+| align="right" | 11    || payload data || - || see below
 |-
-| 1     || checksum || - || modular sum on 11 byte payload data
+| align="right" | 1     || checksum || - || modular sum on 11 byte payload data
 |}
 
 === Payload ===
