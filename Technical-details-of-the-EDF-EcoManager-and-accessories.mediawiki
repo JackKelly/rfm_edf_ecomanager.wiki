@@ -49,9 +49,9 @@ The data does not appear to be "manchesterised" (unlike the Current Cost packets
 |-
 | align="right" | 2 || command bytes || CMD                || see below
 |-
-| align="right" | 2 || power         || WATTS              || first byte is least significant byte
+| align="right" | 2 || current power consumption  || WATTS              || first byte is least significant byte
 |-
-| align="right" | 1 || state         || S                  || - for IAMs: 4F=off, 53=on<br/> IE bit 2 indicates the state of the IAM switch. <br/> - for base always 4F
+| align="right" | 1 || state (is this IAM on or off?)  || S                  || - for IAMs: 4F=off, 53=on<br/> IE bit 2 indicates the state of the IAM switch. <br/> - for base always 4F
 |-
 | align="right" | 1 || checksum      || CHK                || [http://en.wikipedia.org/wiki/Checksum#Modular_sum modular sum] on previous 11 bytes
 |}
