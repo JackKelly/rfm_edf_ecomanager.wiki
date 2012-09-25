@@ -2,7 +2,8 @@
 
 [http://www.currentcost.com/ Current Cost] designed and manufacture a range of [http://www.edfenergy.com/products-services/for-your-home/ecomanager/ "EcoManager"] energy monitors for the utility company [http://www.edfenergy.com/ EDF].
 
-* EcoManager communicates with up to 14 IAMs (Individual Appliance Monitors)
+* EcoManager communicates with up to 14 IAMs (Individual Appliance Monitors) and 1 whole-house transmitter
+* The EcoManager and IAMs can both transmit and receive; the whole-house transmitter can only transmit.
 * RFM network ID (synchron word) = 0x2DD4
 * 12 bytes packet composed of 11 bytes data + 1 bytes checksum
 * Devices have dynamic 32-bit UIDs (randomly generated during pairing)
@@ -84,17 +85,17 @@ The EDF IAM does not spontaneously transmit wattage data.  Instead it only trans
 
 (just showing the 11-byte payload)
 
-ping from EcoManager to plug A
- 46 55 10 00 01 00 50 53 00 00 4F
-
-and a reply from plug A
- 52 55 10 00 01 00 41 4B 00 00 4F
-
-ping from EcoManager to plug B
- 46 55 10  0  3  0 50 53  0  0 4F
-
-and a reply from plug B
- 52 55 10  0  3  0 41 4B  0  0 53
+{| class="wikitable"
+| DC || UID         || 00 ||  CMD  || WATTS || S  || Description
+|-
+| 46 || 55 10 00 01 || 00 || 50 53 || 00 00 || 4F || ping from EcoManager to plug A
+|- 
+| 52 || 55 10 00 01 || 00 || 41 4B || 00 00 || 4F || reply from plug A
+|-
+| 46 || 55 10 00 03 || 00 || 50 53 || 00 00 || 4F || ping from EcoManager to plug B
+|-
+| 52 || 55 10 00 03 || 00 || 41 4B || 00 00 || 53 || reply from plug B
+|}
 
 === Sample rate ===
 It appears that it is possible to ping the EDF IAM as rapidly as you want but it appears that the EDF IAM only bothers to take a sample once every six seconds or so. In other words, it appears to not sample the wattage when you ping the EDF IAM but instead it asynchronously measures the wattage every six seconds or so and stores this value ready for transmission when you poll for it.
