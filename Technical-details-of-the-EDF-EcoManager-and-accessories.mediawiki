@@ -113,3 +113,6 @@ See [http://www.homeautomationhub.com/content/edf-eco-manager#comment-2057 this 
 
 * [http://forum.jeelabs.net/node/661 "Eco Manager Teardown and help identify RF" forum thread on JeeLabs]
 * [http://jack-kelly.com/success_pinging_edf_iam_and_receiving_response Jack Kelly's notes on pinging an EDF IAM]
+
+== Acknowledgments & thanks ==
+A huge amount of the information on this page was deduced by Matt Thorpe and Paul.  Many thanks!
