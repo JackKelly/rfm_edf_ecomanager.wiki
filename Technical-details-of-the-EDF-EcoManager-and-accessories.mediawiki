@@ -27,7 +27,7 @@ Examples of packets transmitted over the air.  Note that the preamble and sync w
 |-
 | 2     || sync word || label this packet as data not noise || 0x2DD4
 |-
-| 11    || payload data || || see below ||
+| 11    || payload data || || see below
 |-
 | 1     || checksum || || modular sum on 11 byte payload data
 |}
