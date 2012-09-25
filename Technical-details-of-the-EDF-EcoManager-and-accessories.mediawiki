@@ -65,28 +65,6 @@ The data does not appear to be "manchesterised" (unlike the Current Cost packets
 | align="right" | 1 || checksum      || CHK                || [http://en.wikipedia.org/wiki/Checksum#Modular_sum modular sum] on 11 byte payload data
 |}
 
-==== Sample packets ====
-
-{| class="wikitable"
-|-
-! scope="col" | DC
-! scope="col" | UID
-! scope="col" | 00
-! scope="col" | CMD
-! scope="col" | WATTS
-! scope="col" | S
-! scope="col" | CHK
-! scope="col" | Description
-|-
-| 46 || 55 10 00 01 || 00 || 50 53 || 00 00 || 4F || 9E  || Poll state request from:base to:IAM0x55100001
-|-
-| 52 || 55 10 00 01 || 00 || 41 4B || 3E 00 || 53 || D5  || State reply from:IAM0x55100001 to:base, <br/> reading = 0x3E = 62W, output=ON
-|-
-| 52 || 21 84 25 64 || 00 || 43 4F || 00 00 || 4F || 61  || Pairing request from:IAM0x21842564 to:base,<br/> reading = 0W, output=OFF
-|-
-| 46 || 21 84 25 64 || 00 || 41 4B || 00 00 || 4F || 0A  || Pairing acknowledge from:base to:IAM0x21842564
-|}
-
 ==== Command (CMD) values for packets from base station ====
 
 {| class="wikitable"
@@ -104,6 +82,40 @@ The data does not appear to be "manchesterised" (unlike the Current Cost packets
 |41 4B          || A K   || AcKnowledge (in response to pairing request)
 |}
 
+
+==== Sample packets ====
+
+{| class="wikitable"
+|-
+! scope="col" | DC
+! scope="col" | UID
+! scope="col" | 00
+! scope="col" | CMD
+! scope="col" | WATTS
+! scope="col" | S
+! scope="col" | CHK
+! scope="col" | Description
+|-
+|colspan="8"| '''Polling IAMs:'''
+|-
+| 46 || 55 10 00 01 || 00 || 50 53 || 00 00 || 4F || 9E  || Poll state request from:base to:IAM0x55100001
+|-
+| 52 || 55 10 00 01 || 00 || 41 4B || 3E 00 || 53 || D5  || State reply from:IAM0x55100001 to:base, <br/> reading = 0x003E = 62W, output=ON
+|-
+| 46 || 55 10 00 01 || 00 || 50 53 || 00 00 || 4F || - || Poll state request from:base to:IAM0x55100001
+|- 
+| 52 || 55 10 00 01 || 00 || 41 4B || 00 00 || 4F || - || State reply from:IAM0x55100001 to:base,  <br/> reading = 0x0000 = 0W, output=OFF
+|-
+| 46 || 55 10 00 03 || 00 || 50 53 || 00 00 || 4F || - || Poll state request from:base to:IAM0x55100003
+|-
+| 52 || 55 10 00 03 || 00 || 41 4B || 00 00 || 53 || - || State reply from:IAM0x55100003 to:base,  <br/> reading = 0x0000 = 0W, output=ON
+|-
+|colspan="8"| '''Pairing IAM to base:'''
+|-
+| 52 || 21 84 25 64 || 00 || 43 4F || 00 00 || 4F || 61  || Pairing request from:IAM0x21842564 to:base,<br/> reading = 0W, output=OFF
+|-
+| 46 || 21 84 25 64 || 00 || 41 4B || 00 00 || 4F || 0A  || Pairing acknowledge from:base to:IAM0x21842564
+|}
 
 
 == EDF Wireless Transmitter Plug (aka EDF IAM) ==
@@ -130,14 +142,7 @@ The EDF IAM does not spontaneously transmit wattage data.  Instead it only trans
 ! scope="col" | S
 ! scope="col" | Description
 |-
-|-
-| 46 || 55 10 00 01 || 00 || 50 53 || 00 00 || 4F || ping from EcoManager to plug A
-|- 
-| 52 || 55 10 00 01 || 00 || 41 4B || 00 00 || 4F || reply from plug A
-|-
-| 46 || 55 10 00 03 || 00 || 50 53 || 00 00 || 4F || ping from EcoManager to plug B
-|-
-| 52 || 55 10 00 03 || 00 || 41 4B || 00 00 || 53 || reply from plug B
+
 |}
 
 === Sample rate ===
