@@ -24,6 +24,11 @@ The EDF IAM does not spontaneously transmit measured power consumption.  Instead
 === Sample rate ===
 It appears that it is possible to poll the EDF IAM as rapidly as you want but it appears that the EDF IAM only bothers to take a sample once every six seconds or so. In other words, it appears to not sample the wattage when you ping the EDF IAM but instead it asynchronously measures the wattage every six seconds or so and stores this value ready for transmission when you poll for it.
 
+== EDF Whole-House Transmitter==
+Appears to use the same communications protocol as the Current Cost whole-house CT unit (see the [[Technical details of Current Cost RF protocol]] wiki page for details).  As such, the whole-house transmitter transmits measured power data once every six seconds without waiting for a poll request from the base unit.
+
+There are some physical differences between the EDF Whole-House transmitter and the Current Cost CT unit: the EDF unit can only accommodate a single CT clamp, connected using an RJ?? connector whilst the Current Cost transmitter can accommodate 3 CT clamps connected using a small power jack.
+
 == RF protocol details ==
 
 === Radio Frequency configuration summary ===
