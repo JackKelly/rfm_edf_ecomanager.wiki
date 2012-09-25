@@ -160,6 +160,12 @@ The checksum byte is the [http://en.wikipedia.org/wiki/Checksum#Modular_sum modu
 | 52 || 21 84 25 64 || 00 || 43 4F || 00 00 || 4F || 61  || Pairing request from:IAM0x21842564 to:base,<br/> reading = 0W, output=OFF
 |-
 | 46 || 21 84 25 64 || 00 || 41 4B || 00 00 || 4F || 0A  || Pairing acknowledge from:base to:IAM0x21842564
+|-
+|colspan="8" | '''IAM transmission after switch is operated'''
+|-
+| 52 || 55 10 00 03 || 00 || 41 4B || 07 00 || 53 || A0 || On (packet repeated twice) 
+|-
+| 52 || 55 10 00 03 || 00 || 41 4B || 00 00 || 4F || 95 || Off (packet repeated twice) 
 |}
 
 === Modes of communication ===
