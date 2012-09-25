@@ -121,7 +121,15 @@ The EDF IAM does not spontaneously transmit wattage data.  Instead it only trans
 (just showing the 11-byte payload)
 
 {| class="wikitable"
-| DC || UID         || 00 ||  CMD  || WATTS || S  || Description
+|-
+! scope="col" | DC
+! scope="col" | UID
+! scope="col" | 00
+! scope="col" | CMD
+! scope="col" | WATTS
+! scope="col" | S
+! scope="col" | Description
+|-
 |-
 | 46 || 55 10 00 01 || 00 || 50 53 || 00 00 || 4F || ping from EcoManager to plug A
 |- 
