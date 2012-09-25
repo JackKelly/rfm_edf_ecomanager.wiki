@@ -130,11 +130,46 @@ The packet consists of a nibble of flag information, and three nibbles of addres
 |Impulse counter bits 7-0
 |}
 
+== Manchester decoding ==
+
+ Sample packet (base unit house power reading of 390W):
+ 
+ [    UID    ] [  Payload  ] [   '0000'  ]
+  55 69 5A 9A   95 56 95 69   55 55 55 55
+ 
+ Payload bytes:           95        56        95        69
+ 
+ 1] Convert to binary:    1001 0101 0101 0110 1001 0101 0110 1001
+ 
+ 2] Decode:	(Manchester encoding -> Take pairs of binary digits and interpret as follows: 10 == 1, 01 == 0.)
+                          10   00   00   01   10   00   01   10
+ 
+ 3] Strip off MSB:         0   00   00   01   10   00   01   10
+    (MSB=1 if clamp connected, else 0.  Power reading is probably 15-bit unsigned but only tested to 14-bits!)
+ 
+ 4] Convert to decimal:    [000 0001 1000 0110] = 390, which is our reading in watts.
+ 
+ 
+ An alternative packet (base unit reading 9.34kW):
+ 
+ [    UID    ] [  Payload  ] [   '0000'  ]
+  55 69 5A 9A   99 65 6A A5   55 55 55 55
+ 
+ Payload bytes:       99        65        6A        A5
+ In binary:           1001 1001 0110 0101 0110 1010 1010 0101
+ Decode, ignore MSB:  x 0  1 0  0 1  0 0  0 1  1 1  1 1  0 0
+ Convert:             10 0100 0111 1100 = 9340W or 9.34kW
+
+== Pairing process ==
+
+A random 32bit UID is generated then broadcast every ~2s for a set length of time when the house transmitter is triggered into pairing (press and hold red button ~9s then release). 
+
 == Whole-House transmitter ==
 
 Overview:
 * Battery powered mains clamp meter, PIC16F698 based unit with detachable clamp
 * Transmitter sends every ~6s, accompanied by flash of its LED
+* As the meter can't read the voltage across the cable it must calculate power drawn with V as a constant (240?). Could test with known V and I to calculate this constant.
 
 === Images ===
 
