@@ -29,7 +29,7 @@ This is what is transmitted by the EcoManager and IAMs. Note that the preamble a
 |-
 | align="right" | 11 || payload data || -                   || see below
 |-
-| align="right" |  1 || checksum     || -                   || modular sum on 11 byte payload data
+| align="right" |  1 || checksum     || -                   || [http://en.wikipedia.org/wiki/Checksum#Modular_sum modular sum] on previous 11 bytes
 |}
 
 The data does not appear to be "manchesterised" (unlike the Current Cost packets and EDF Whole House transmitter packets).
@@ -39,8 +39,19 @@ The data does not appear to be "manchesterised" (unlike the Current Cost packets
 {| class="wikitable"
 | Bytes             || Description  || Abbreviation        || Contents
 |-
-| align="right" | 1 || Device class || DC                  || 0x46=Base, 0x52=IAM, 0x55=WholeHouseTX
+| align="right" | 1 || device class || DC                  || 0x46=Base, 0x52=IAM, 0x55=WholeHouseTX
 |-
+| align="right" | 4 || destination if from base, source if from IAM || UID || -
+|-
+| align="right" | 1 || -             || -                  || always 0x00
+|-
+| align="right" | 2 || command bytes || CMD                || see below
+|-
+| align="right" | 2 || power         || WATTS              || first byte is least significant byte
+|-
+| align="right" | 1 || output        || OP                 || for IAMs see below; for base always 4F
+|-
+| align="right" | 1 || checksum      || CHK                || [http://en.wikipedia.org/wiki/Checksum#Modular_sum modular sum] on previous 11 bytes
 |}
 
 Here's an example 11-byte payload from an IAM:
