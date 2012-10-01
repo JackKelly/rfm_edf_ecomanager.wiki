@@ -201,6 +201,9 @@ Interestingly, the plastic external aerial is a dummy (it's just a bit of plasti
 * [http://jack-kelly.com/current_cost_envir_tear_down EnviR tear down] (with photos)
 * [http://jack-kelly.com/sniffing_spi_data_from_my_current_cost_envir Sniffing SPI data from an EnviR] (with photos)
 
+== XML output ==
+The sensor ID in the XML is a decimal representation of the sensor UID.
+
 == Acknowledgements and thanks ==
 
 * The majority of the info on this page is down to the hard work and generosity of Graham M.  Many thanks!
