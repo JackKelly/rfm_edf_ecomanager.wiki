@@ -170,6 +170,8 @@ A single TX can appear to be more than one device. The OptiSmart product appears
 Counter data style TX devices cannot switch the type (gas/oil/water/electricity) without regenerating the UID. The EnviR seems to associate this information with the UID, and doesn't updated it if you try to pair multiple times with the same UID.
 Counter data style TX devices have a 32bit "counter" that can be packed with whatever information you want. The EnviR doesn't appear to do any validation of this information, and simply passes it on in the XML stream. If you wish to have 4 x 8 bit thermometer values in there, nothing is stopping you, other than the fact that you'll need to keep track of what the counter data actually means!
 
+=== XML output ===
+The sensor ID in the XML is a decimal representation of the sensor UID.
 
 == Whole-House transmitter ==
 
@@ -200,9 +202,6 @@ Interestingly, the plastic external aerial is a dummy (it's just a bit of plasti
 
 * [http://jack-kelly.com/current_cost_envir_tear_down EnviR tear down] (with photos)
 * [http://jack-kelly.com/sniffing_spi_data_from_my_current_cost_envir Sniffing SPI data from an EnviR] (with photos)
-
-== XML output ==
-The sensor ID in the XML is a decimal representation of the sensor UID.
 
 == Acknowledgements and thanks ==
 
