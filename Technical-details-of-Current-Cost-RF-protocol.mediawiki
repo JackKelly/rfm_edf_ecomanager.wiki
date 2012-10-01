@@ -9,7 +9,7 @@ Each packet that is transmitted is prefixed by a preamble byte and a sync word. 
 The remaining data is transmitted with standard manchester encoding. Thus a total of 19 bytes (3 preamble/header, 16 manchester encoded data) are transmitted. It is unknown why manchester encoding is used, as the RF modules deal with clock recovery themselves.  The fact that the data is manchester encoded can be used as a check on the data's integrity.  If the data is correct then the data must be made up of bit pairs <code>01</code> or <code>10</code>.  e.g. <code>01101010</code> is OK but <code>11101010</code> is not (because the first bit pair is <code>11</code> which is illegal).
 
 == Data packet construction ==
-Prior to manchester encoding, the data packet consists of 8 bytes of data. There appear to be two forms of construction, one for electricity consumption data, and one for electricity, gas, oil and water counter data. The firmware on the EnviR only displays electricity consumption. Pairing a counter sensor results in the EnviR lighting the appropriate indicator and showing the counts per unit transmitted, but otherwise the channel will only show "data" when in use. 
+Prior to manchester encoding, the data packet consists of 8 bytes of data. There appear to be two forms of construction, one for electricity consumption data, and one for electricity, gas, oil and water counter data. The firmware on the EnviR only displays electricity consumption. Pairing a counter sensor results in the EnviR lighting the appropriate indicator and showing the counts per unit transmitted, but otherwise the channel will only show "data" on the display when in use. Data turns up in the XML stream.
 
 === Electricity data ===
 The packet consists of a nibble of flag information, and 12 bits of address information, followed by three sets of sensor words.
@@ -166,7 +166,10 @@ The unit generates a 12bit random UID, and transmits a packet with this UID and 
 A data device includes additional information in the packet (see above), including the number of impulses per unit. This information is shown on the display while pairing is occurring.
 
 == General notes ==
-A single TX can appear to be more than one device. The OptiSmart product appears as two devices - one electricity consumption device and one electricity counter device. The UID is different for both device types. 
+A single TX can appear to be more than one device. The OptiSmart product appears as two devices - one electricity consumption device and one electricity counter device. The UID is different across the two device types of the OptiSmart. 
+Counter data style TX devices cannot switch the type (gas/oil/water/electricity) without regenerating the UID. The EnviR seems to associate this information with the UID, and doesn't updated it if you try to pair multiple times with the same UID.
+Counter data style TX devices have a 32bit "counter" that can be packed with whatever information you want. The EnviR doesn't appear to do any validation of this information, and simply passes it on in the XML stream. If you wish to have 4 x 8 bit thermometer values in there, nothing is stopping you, other than the fact that you'll need to keep track of what the counter data actually means!
+
 
 == Whole-House transmitter ==
 
