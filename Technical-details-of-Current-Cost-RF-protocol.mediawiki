@@ -165,6 +165,9 @@ The unit generates a 12bit random UID, and transmits a packet with this UID and 
 
 A data device includes additional information in the packet (see above), including the number of impulses per unit. This information is shown on the display while pairing is occurring.
 
+== General notes ==
+A single TX can appear to be more than one device. The OptiSmart product appears as two devices - one electricity consumption device and one electricity counter device. The UID is different for both device types. 
+
 == Whole-House transmitter ==
 
 Overview:
