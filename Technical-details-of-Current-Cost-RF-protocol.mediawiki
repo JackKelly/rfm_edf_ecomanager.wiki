@@ -180,6 +180,9 @@ Overview:
 * Transmitter sends every ~6s, accompanied by flash of its LED
 * As the meter can't read the voltage across the cable it must calculate power drawn with V as a constant (240?). Could test with known V and I to calculate this constant.
 
+=== Disassembly ===
+If I remember correctly, my Current Cost "sensable" transmitter just clicked apart: I don't remember having to undo any screws: I think I just forced a flat-head screwdriver into the gap between the top and bottom halves and teased it apart. But I was probably quite heavy-handed with mine ;).
+
 === Images ===
 
 [http://www.flickr.com/photos/37816297@N06/7930739330/ <img src="http://farm9.staticflickr.com/8296/7930739330_3286091d2b.jpg">]
