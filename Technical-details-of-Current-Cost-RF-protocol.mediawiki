@@ -202,7 +202,7 @@ Interestingly, the plastic external aerial is a dummy (it's just a bit of plasti
 == IAM ==
 
 * [http://jack-kelly.com/current_cost_individual_appliance_monitor_v3_tear_down IAM v3 tear down] (with photos)
-* [http://www.flickr.com/photos/netcompsys/sets/72157625168084766/with/5083008083/ Old IAM tear down] (photos)
+* [http://www.flickr.com/photos/netcompsys/sets/72157625168084766/with/5083008083/ Old IAM tear down by netcompsys] (photos)
 
 == EnviR ==
 
