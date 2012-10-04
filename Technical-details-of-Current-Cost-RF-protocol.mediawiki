@@ -197,15 +197,19 @@ Interestingly, the plastic external aerial is a dummy (it's just a bit of plasti
 
 [http://www.flickr.com/photos/37816297@N06/7930676446/ <img src="http://farm9.staticflickr.com/8031/7930676446_cbf182b0eb.jpg">]
 
+* [http://www.flickr.com/photos/netcompsys/sets/72157625978914631/ More photos of a Sensable Transmitter by netcompsys]
+
 == IAM ==
 
 * [http://jack-kelly.com/current_cost_individual_appliance_monitor_v3_tear_down IAM v3 tear down] (with photos)
+* [http://www.flickr.com/photos/netcompsys/sets/72157625168084766/with/5083008083/ Old IAM tear down] (photos)
 
 == EnviR ==
 
 * [http://jack-kelly.com/current_cost_envir_tear_down EnviR tear down] (with photos)
 * [http://jack-kelly.com/sniffing_spi_data_from_my_current_cost_envir Sniffing SPI data from an EnviR] (with photos)
 * [http://www.flickr.com/photos/netcompsys/sets/72157625058490399/with/5089623817/ Adding a aerial socket to an EnviR] (photos)
+* [http://www.flickr.com/photos/netcompsys/sets/72157626104745536/ more photos of the inside of an EnviR by netcompsys]
 
 == Acknowledgements and thanks ==
 
