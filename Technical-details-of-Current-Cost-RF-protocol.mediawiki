@@ -205,6 +205,7 @@ Interestingly, the plastic external aerial is a dummy (it's just a bit of plasti
 
 * [http://jack-kelly.com/current_cost_envir_tear_down EnviR tear down] (with photos)
 * [http://jack-kelly.com/sniffing_spi_data_from_my_current_cost_envir Sniffing SPI data from an EnviR] (with photos)
+* [http://www.flickr.com/photos/netcompsys/sets/72157625058490399/with/5089623817/ Adding a aerial socket to an EnviR] (photos)
 
 == Acknowledgements and thanks ==
 
