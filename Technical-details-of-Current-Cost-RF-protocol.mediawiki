@@ -173,7 +173,7 @@ Counter data style TX devices have a 32bit "counter" that can be packed with wha
 === XML output ===
 The sensor ID in the XML is a decimal representation of the sensor UID.
 
-== Whole-House transmitter ==
+== Whole-House (Sensable) transmitter ==
 
 Overview:
 * Battery powered mains clamp meter, PIC16F698 based unit with detachable clamp
