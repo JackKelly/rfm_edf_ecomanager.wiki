@@ -45,7 +45,7 @@ The packet consists of a nibble of flag information, and 12 bits of address info
 |-
 |2
 |6-0
-|Data bits 11-8 of sensor 1
+|Data bits 15-8 of sensor 1
 |-
 |3
 |7-0
@@ -57,7 +57,7 @@ The packet consists of a nibble of flag information, and 12 bits of address info
 |-
 |4
 |6-0
-|Data bits 11-8 of sensor 2
+|Data bits 15-8 of sensor 2
 |-
 |5
 |7-0
@@ -69,7 +69,7 @@ The packet consists of a nibble of flag information, and 12 bits of address info
 |-
 |6
 |6-0
-|Data bits 11-8 of sensor 3
+|Data bits 15-8 of sensor 3
 |-
 |7
 |7-0
