@@ -197,7 +197,7 @@ When an IAM is set to pairing mode it randomly generates a 32-bit UID and broadc
 
 If the pairing request times out then the IAM appears to keep its original UID.
 
- IAM  -> Pairing req. (CMD=0x0000, CO)   -> Base
+ IAM  -> Pairing req. (CMD=0x434F, CO)   -> Base
  . 2s . 2s . 2s . . .
  Base -> Acknowledge  (CMD=0x414B, AK)   -> IAM
 
