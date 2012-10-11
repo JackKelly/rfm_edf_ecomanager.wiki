@@ -193,9 +193,9 @@ The message is repeated twice, around 366ms apart.  There is no ACK by the base 
 
 ==== mode 3) IAM pairing request ====
 
-When an IAM is set to pairing mode it randomly generates a 64-bit UID and broadcasts this with the pairing command every ~2s, for approx. 25s.  When the user selects and pairs this IAM to the base station by selecting a channel, it is sent an acknowledge command by the base station, which stops it broadcasting.
+When an IAM is set to pairing mode it randomly generates a 32-bit UID and broadcasts this with the pairing command every ~2s, for approx. 25s.  When the user selects and pairs this IAM to the base station by selecting a channel, it is sent an acknowledge command by the base station, which stops it broadcasting.
 
-If the pairing request times out without the IAM appears to keep its original UID.
+If the pairing request times out then the IAM appears to keep its original UID.
 
  IAM  -> Pairing req. (CMD=0x0000, CO)   -> Base
  . 2s . 2s . 2s . . .
