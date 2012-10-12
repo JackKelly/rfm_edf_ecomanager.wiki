@@ -26,7 +26,7 @@ The code sends received data over the serial port in simple JSON format like thi
  {id: 28, t: 8796318, s0: 944}
 
 * <code>id</code> is the radio ID of the transmitter, <code>t</code> is the "time" in milliseconds since the Nanode was powered on (but note that the ATMEGA's clock isn't very accurate because <code>millis()</code> stops counting when interrupts are disabled e.g. while an interrupt service routine is running)
-* <code>s<X></code> is the reported power consumption in watts for sensor X (the Current Cost Sensable TX can accept up to 3 CT clamps)
+* <code>s<X></code> (where X is 0,1 or 2) is the reported power consumption in watts for sensor X (the Current Cost Sensable TX can accept up to 3 CT clamps)
 * <code>state</code> is the state reported by EDF IAMs.
 
 == Serial commands ==
