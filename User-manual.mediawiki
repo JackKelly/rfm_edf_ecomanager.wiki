@@ -31,9 +31,9 @@ THESE COMMANDS ARE LIKELY TO CHANGE.
 |-
 | <code>k</code> || Only print data from '''k'''nown IDs
 |-
-| <code>u</code> || Print all valid received packets (even those from '''u'''nkown IDs)
+| <code>u</code> || Print all valid received packets including from '''u'''nkown IDs; but don't print broken packets
 |- 
-| <code>b</code> || Print all received packets, even '''broken''' ones
+| <code>b</code> || Print all received packets, even '''b'''roken ones
 |}
 
 <nowiki>*</nowiki> Numbers can be decimal e.g. <code>12345</code> (no leading zero), octal e.g. <code>01234</code> (with leading zero) or hex e.g. <code>0xABCD123</code> (with leading <code>0x</code> or <code>0X</code>).  Number input blocks until carriage return <code>'\r'</code> is received (but RF packets will still be received by the interrupt service routine.  But don't take too long to enter the number of the receive buffer will overflow!)
