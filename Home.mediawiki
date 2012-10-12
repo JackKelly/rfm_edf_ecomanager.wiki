@@ -29,14 +29,10 @@ The code sends received data over the serial port in simple JSON format like thi
 
 Where <code>id</code> is the radio ID of the transmitter, <code>t</code> is the "time" in milliseconds since the Nanode was powered on (but note that the ATMEGA's clock isn't very accurate because <code>millis()</code> stops counting when interrupts are disabled e.g. while an interrupt service routine is running), <code>s0</code> is the reported power consumption in watts for sensor 0 (the Current Cost Sensable TX can accept up to 3 CT clamps), <code>state</code> is the state reported by EDF IAMs.
 
-=== Controlling the Nanode over Serial ===
+== Serial commands ==
 
 * You can send simple commands over serial to control things like the verbosity of output, which packets to report, to control pairing etc. (these are detailed below).
 * The Nanode talks to the host PC over serial at a baud rate of 115200.  If you're using Linux then try the command-line application <code>screen -L /dev/ttyUSB0 115200</code>. 
-
-== Serial commands ==
-
-Send these commands over serial to the Nanode.
 
 MANY OF THESE IDEAS ARE NOT YET IMPLEMENTED.
 THESE COMMANDS ARE LIKELY TO CHANGE.
@@ -90,6 +86,10 @@ In manual pairing mode, the Nanode will notify the user that a pair request has 
 In both modes, if the pairing process is successful then the ID is added to the Nanode's internal list and the pairing is acknowledged over serial with the JSON <code>{pw: <id>}</code> (where 'pw' is short for 'paired with').
 
 If a pair request is received from an ID already known to the Nanode then no action is taken.
+
+== Development ==
+
+Please feel free to fork the code, tinker and issue a pull request.  I'm using the [https://github.com/JackKelly/rfm_edf_ecomanager/issues GitHub Issue tracker] for bug reports and feature requests.  However, please note that my ultimate aim is to produce a data logging system suitable for my PhD research and hence I'm afraid I won't have much time to work on features which don't directly relate to my PhD research, sorry.
 
 == Protocol Details ==
 
