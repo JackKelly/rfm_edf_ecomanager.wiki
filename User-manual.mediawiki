@@ -4,8 +4,6 @@ THESE COMMANDS ARE LIKELY TO CHANGE.
 
 == Serial commands ==
 
-=== Control of pairing ===
-
 {| class="wikitable"
 |-
 ! scope="col" | Command
@@ -14,4 +12,10 @@ THESE COMMANDS ARE LIKELY TO CHANGE.
 | a || '''a'''uto pairing. Turn auto_pair mode on.
 |- 
 | m || '''m'''anual pairing. Turn auto_pair mode off.
+|-
+| n<ID> || Add '''n'''ew radio ID. e.g. n1234
+|- 
+| d || '''d'''elete all stored radio IDs
+|-
+| l || '''l'''ist all stored radio IDs
 |}
