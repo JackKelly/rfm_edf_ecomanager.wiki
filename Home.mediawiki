@@ -15,7 +15,7 @@ The ultimate aim is to build a DIY base station which can talk to an arbitrary n
 
 == Introduction to the Behaviour of this Code ==
 
-The code keeps two separate lists: one of CC_TXs and CC_TRXs.  We need a list of CC_TXs so we can learn when each CC_TX is due to transmit and cease any transmissions around the time that we expect a CC_TX to transmit (we need to avoid causing RF collisions with CC_TXs because there is no way to ask for lost data to be reset with CC_TXs).  We need a list of CC_TRXs so we can poll them in order.
+The code keeps two separate lists: one of CC_TXs and one of CC_TRXs.  We need a list of CC_TXs so we can learn when each CC_TX is due to transmit and cease any transmissions around the time that we expect a CC_TX to transmit in order to avoid causing RF collisions with CC_TXs (because there is no way to ask for lost data to be reset with CC_TXs).  We need a list of CC_TRXs so we can poll them in order.
 
 === Data Format ===
 
@@ -27,7 +27,7 @@ The code sends received data over the serial port in simple JSON format like thi
 {id: 28, t: 8796318, s0: 944}
 </code>
 
-Where <code>id</code> is the radio ID of the transmitter, <code>t</code> is the "time" in milliseconds since the Nanode was powered on (but note that this clock isn't very accurate because millis() stops counting when interrupts are disabled e.g. while an interrupt service routine is running), <code>s0</code> is the reported power consumption in watts for sensor 0 (the Current Cost Sensable TX can accept up to 3 CT clamps), <code>state</code> is the state reported by EDF IAMs.
+Where <code>id</code> is the radio ID of the transmitter, <code>t</code> is the "time" in milliseconds since the Nanode was powered on (but note that the ATMEGA's clock isn't very accurate because <code>millis()</code> stops counting when interrupts are disabled e.g. while an interrupt service routine is running), <code>s0</code> is the reported power consumption in watts for sensor 0 (the Current Cost Sensable TX can accept up to 3 CT clamps), <code>state</code> is the state reported by EDF IAMs.
 
 === Controlling the Nanode over Serial ===
 
