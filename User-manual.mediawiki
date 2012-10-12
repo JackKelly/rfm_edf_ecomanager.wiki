@@ -19,7 +19,11 @@ THESE COMMANDS ARE LIKELY TO CHANGE.
 |- 
 | <nowiki>N<ID></nowiki> || Add '''N'''ew radio ID to list of CC_TRXs. e.g. N1234
 |-
-| d || '''d'''elete all stored radio IDs
+| d || '''d'''elete all stored CC_TX radio IDs
 |-
-| l || '''l'''ist all stored radio IDs
+| D || '''D'''elete all stored CC_TRX radio IDs
+|-
+| l || '''l'''ist all stored CC_TX radio IDs
+|-
+| L || '''L'''ist all stored CC_TRX radio IDs
 |}
