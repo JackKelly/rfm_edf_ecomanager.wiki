@@ -29,7 +29,11 @@ THESE COMMANDS ARE LIKELY TO CHANGE.
 |-
 | <code>v<level></code> || '''v'''erbose logging level. e.g. <code>v0</code>. The lower the number, the more logging messages. 0=DEBUG, 1=INFO, 2=WARNING (something went wrong but it shouldn't affect us), 3=ERROR (something went wrong badly enough to affect us but we can continue), 4=FATAL.
 |-
-| <code>q</code> || '''q'''uiet. Only print data, not debugging info.
+| <code>k</code> || Only print data from '''k'''nown IDs
+|-
+| <code>u</code> || Print all valid received packets (even those from '''u'''nkown IDs)
+|- 
+| <code>b</code> || Print all received packets, even '''broken''' ones
 |}
 
 <nowiki>*</nowiki> Numbers can be decimal e.g. <code>12345</code> (no leading zero), octal e.g. <code>01234</code> (with leading zero) or hex e.g. <code>0xABCD123</code> (with leading <code>0x</code> or <code>0X</code>).  Number input blocks until carriage return <code>'\r'</code> is received (but RF packets will still be received by the interrupt service routine.  But don't take too long to enter the number of the receive buffer will overflow!)
