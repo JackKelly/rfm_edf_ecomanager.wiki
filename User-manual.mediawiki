@@ -13,7 +13,7 @@ THESE COMMANDS ARE LIKELY TO CHANGE.
 |- 
 | m || '''m'''anual pairing. Turn auto_pair mode off.
 |-
-| n<ID> || Add '''n'''ew radio ID. e.g. n1234
+| <nowiki>n<ID></nowiki> || Add '''n'''ew radio ID. e.g. n1234
 |- 
 | d || '''d'''elete all stored radio IDs
 |-
