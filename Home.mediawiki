@@ -1,4 +1,42 @@
-== Protocol details ==
+== Motivation and Aims ==
+
+I need to monitor the power consumption of every appliance in my home (for [http://jack-kelly.com/about my academic research on smart meter disaggregation]).  I tried using 30 Current Cost IAMs (with 4 EnviR receivers) but this setup suffered severely from lost data due to RF collisions.  So I now plan to use 30 EDF IAMs to monitor appliances, plus 3 Current Cost whole-house transmitters to monitor things like my boiler and kitchen ceiling lights.  EDF IAMs differ from CC IAMs in that the EDF units wait to be polled before transmitting data and hence we should be able to avoid RF collisions.
+
+The ultimate aim is to build a DIY base station which can talk to an arbitrary number of EDF IAMs and a small number (say 0-3) CC transmitters.  The idea is that the Nanode will connect to a PC which will log data.  The Nanode should do the bare minimum to allow software running on a PC to perform its data logging function.
+
+== Hardware Requirements ==
+
+* AVR ATMEGA connected to a 433MHz RFM12b e.g. a Nanode
+
+== Two Types of Wireless Sensor ==
+
+# "CC_TX" (Current Cost transmit-only sensors). e.g.: Current Cost IAM, Current Cost "Sensable" Whole-House Transmitter, EDF whole-house transmitter
+# "CC_TRX" (transceivers) e.g.: EDF IAMs (these require a "polling" request from the base station to send data)
+
+== Introduction to the Behaviour of this Code ==
+
+The code keeps two separate lists: one of CC_TXs and CC_TRXs.  We need a list of CC_TXs so we can learn when each CC_TX is due to transmit and cease any transmissions around the time that we expect a CC_TX to transmit (we need to avoid causing RF collisions with CC_TXs because there is no way to ask for lost data to be reset with CC_TXs).  We need a list of CC_TRXs so we can poll them in order.
+
+=== Data Format ===
+
+The code sends received data over the serial port in simple JSON format like this:
+
+<code>
+{id: 2099208062, t: 8793489, s0: 10, state: on}
+{id: 639, t: 8795104, s0: 0, s1: 20, s3: 55}
+{id: 28, t: 8796318, s0: 944}
+</code>
+
+Where <code>id</code> is the radio ID of the transmitter, <code>t</code> is the "time" in milliseconds since the Nanode was powered on (but note that this clock isn't very accurate because millis() stops counting when interrupts are disabled e.g. while an interrupt service routine is running), <code>s0</code> is the reported power consumption in watts for sensor 0 (the Current Cost Sensable TX can accept up to 3 CT clamps), <code>state</code> is the state reported by EDF IAMs.
+
+=== Controlling the Nanode over Serial ===
+
+You can send simple commands over serial to control things like the verbosity of output, which packets to report, to control pairing etc. (these are detailed below).
+
+
+
+
+== Protocol Details ==
 
 * [[Technical details of Current Cost RF protocol]]
 * [[Technical details of the EDF EcoManager and accessories]]
