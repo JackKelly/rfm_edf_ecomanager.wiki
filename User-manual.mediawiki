@@ -1,4 +1,6 @@
-MANY OF THESE IDEAS ARE NOT YET IMPLEMENTED!  DO NOT USE THIS AS A USER MANUAL YET!
+MANY OF THESE IDEAS ARE NOT YET IMPLEMENTED.
+THESE COMMANDS ARE LIKELY TO CHANGE.
+'''PLEASE DO NOT USE THIS AS A USER MANUAL YET!'''
 
 == Serial commands ==
 
@@ -9,7 +11,7 @@ MANY OF THESE IDEAS ARE NOT YET IMPLEMENTED!  DO NOT USE THIS AS A USER MANUAL Y
 ! scope="col" | Command
 ! scope="col" | Description
 |-
-| A || '''A'''uto pair. Turn auto_pair mode on.
+| a || '''A'''uto pair. Turn auto_pair mode on.
 |- 
-| M || '''M'''anual pair. Turn auto_pair mode off.
+| m || '''M'''anual pair. Turn auto_pair mode off.
 |}
