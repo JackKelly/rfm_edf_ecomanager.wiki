@@ -66,7 +66,7 @@ THESE COMMANDS ARE LIKELY TO CHANGE.
 |-
 | <code>u</code> || Print all valid received packets including from '''u'''nkown IDs; but don't print broken packets (default)
 |- 
-| <code>b</code> || Print all received packets, even '''b'''roken ones
+| <code>b</code> || Print all received packets, even '''b'''roken ones. Note that broken packets will be displayed as raw packets in hex like this: <code>C FF 80 0 0 0 0 0</code> (packets from CC_TXs will be displayed after being de-manchesterised, even though the demanchesterisation failed (which is how we know the CC_TX packets are broken: there are no checksums on the CC_TX packets))
 |}
 
 <nowiki>*</nowiki> Numbers can be decimal e.g. <code>12345</code> (no leading zero), octal e.g. <code>01234</code> (with leading zero) or hex e.g. <code>0xABCD123</code> (with leading <code>0x</code> or <code>0X</code>).  Number input blocks until carriage return <code>'\r'</code> is received (but RF packets will still be received by the interrupt service routine.  But don't take too long to enter the number of the receive buffer will overflow!)
