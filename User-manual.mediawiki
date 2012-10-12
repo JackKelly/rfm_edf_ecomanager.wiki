@@ -11,7 +11,7 @@ THESE COMMANDS ARE LIKELY TO CHANGE.
 ! scope="col" | Command
 ! scope="col" | Description
 |-
-| a || '''A'''uto pair. Turn auto_pair mode on.
+| a || '''a'''uto pair. Turn auto_pair mode on.
 |- 
-| m || '''M'''anual pair. Turn auto_pair mode off.
+| m || '''m'''anual pair. Turn auto_pair mode off.
 |}
