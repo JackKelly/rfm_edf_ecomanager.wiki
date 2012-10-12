@@ -9,25 +9,27 @@ THESE COMMANDS ARE LIKELY TO CHANGE.
 ! scope="col" | Command
 ! scope="col" | Description
 |-
-| a || '''a'''uto pairing. Turn auto_pair mode on.
+| <code>a</code> || '''a'''uto pairing. Turn auto_pair mode on.
 |- 
-| m || '''m'''anual pairing. Turn auto_pair mode off.
+| <code>m</code> || '''m'''anual pairing. Turn auto_pair mode off.
 |-
-| <nowiki>p<ID></nowiki> || '''p'''air with ID (only valid in manual pairing mode)
+| <code>p<ID></code> || '''p'''air with ID (only valid in manual pairing mode)*. e.g. <code>p1234</code>
 |-
-| <nowiki>n<ID></nowiki> || Add '''n'''ew radio ID to list of CC_TXs. e.g. n1234
+| <code>n<ID></code> || Add '''n'''ew radio ID to list of CC_TXs*. e.g. <code>n1234</code>
 |- 
-| <nowiki>N<ID></nowiki> || Add '''N'''ew radio ID to list of CC_TRXs. e.g. N1234
+| <code>N<ID></code> || Add '''N'''ew radio ID to list of CC_TRXs*. e.g. <code>N1234</code>
 |-
-| d || '''d'''elete all stored CC_TX radio IDs
+| <code>d</code> || '''d'''elete all stored CC_TX radio IDs
 |-
-| D || '''D'''elete all stored CC_TRX radio IDs
+| <code>D</code> || '''D'''elete all stored CC_TRX radio IDs
 |-
-| l || '''l'''ist all stored CC_TX radio IDs
+| <code>l</code> || '''l'''ist all stored CC_TX radio IDs
 |-
-| L || '''L'''ist all stored CC_TRX radio IDs
+| <code>L</code> || '''L'''ist all stored CC_TRX radio IDs
 |-
-| v || '''v'''erbose. Print lots of debugging info to serial
+| <code>v</code> || '''v'''erbose. Print lots of debugging info to serial
 |-
-| q || '''q'''uiet. Only print data, not debugging info.
+| <code>q</code> || '''q'''uiet. Only print data, not debugging info.
 |}
+
+<nowiki>*</nowiki> Numbers can be decimal e.g. <code>12345</code> (no leading zero), octal e.g. <code>01234</code> (with leading zero) or hex e.g. <code>0xABCD123</code> (with leading <code>0x</code>).  (Conversion from C string to <code>uint32_t</code> is done by [http://www.cplusplus.com/reference/clibrary/cstdlib/strtoul/ <code>strtoul()</code>].)
