@@ -27,7 +27,7 @@ THESE COMMANDS ARE LIKELY TO CHANGE.
 |-
 | <code>L</code> || '''L'''ist all stored CC_TRX radio IDs
 |-
-| <code>v</code> || '''v'''erbose. Print lots of debugging info to serial
+| <code>v<level></code> || '''v'''erbose logging level. e.g. <code>v0</code>. The lower the number, the more logging messages.
 |-
 | <code>q</code> || '''q'''uiet. Only print data, not debugging info.
 |}
