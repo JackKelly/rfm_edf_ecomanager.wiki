@@ -35,3 +35,17 @@ THESE COMMANDS ARE LIKELY TO CHANGE.
 <nowiki>*</nowiki> Numbers can be decimal e.g. <code>12345</code> (no leading zero), octal e.g. <code>01234</code> (with leading zero) or hex e.g. <code>0xABCD123</code> (with leading <code>0x</code> or <code>0X</code>).  Number input blocks until carriage return <code>'\r'</code> is received (but RF packets will still be received by the interrupt service routine.  But don't take too long to enter the number of the receive buffer will overflow!)
 
 Commands are either acknowledged or rejected by <code>ACK</code> or <code>NAK</code> respectively. A short description usually follows the <code>ACK</code> or <code>NAK</code>.
+
+== Pairing ==
+
+The code can pair with both TX-only sensors (like Current Cost whole-house transmitters) and transceivers (e.g. EDF IAMs).
+
+There are two pairing modes: auto pairing and manual pairing (see "Serial commands" section for how to change modes).
+
+In auto pairing mode, the Nanode will accept all received pairing requests.
+
+In manual pairing mode, the Nanode will notify the user that a pair request has been made with the JSON <code>{pr: <id>}</code> (where 'pr' is short for pair request).  If the user wants to pair with this ID then send the Nanode a <code>p<id></code> command (see "Serial commands" section for more info).  The Nanaode will then pair with that ID if a further pair request is received.
+
+In both modes, if the pairing process is successful then the ID is added to the Nanode's internal list and the pairing is acknowledged over serial with the JSON <code>{pw: <id>}</code> (where 'pw' is short for 'paired with').
+
+If a pair request is received from an ID already known to the Nanode then no action is taken.
