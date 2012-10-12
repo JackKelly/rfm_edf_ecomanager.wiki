@@ -1,0 +1,15 @@
+MANY OF THESE IDEAS ARE NOT YET IMPLEMENTED!  DO NOT USE THIS AS A USER MANUAL YET!
+
+== Serial commands ==
+
+=== Control of pairing ===
+
+{| class="wikitable"
+|-
+! scope="col" | Command
+! scope="col" | Description
+|-
+| A || '''A'''uto pair. Turn auto_pair mode on.
+|- 
+| M || '''M'''anual pair. Turn auto_pair mode off.
+|}
