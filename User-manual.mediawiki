@@ -13,8 +13,12 @@ THESE COMMANDS ARE LIKELY TO CHANGE.
 |- 
 | m || '''m'''anual pairing. Turn auto_pair mode off.
 |-
-| <nowiki>n<ID></nowiki> || Add '''n'''ew radio ID. e.g. n1234
+| <nowiki>p<ID></nowiki> || '''p'''air with ID (only valid in manual pairing mode)
+|-
+| <nowiki>n<ID></nowiki> || Add '''n'''ew radio ID to list of CC_TXs. e.g. n1234
 |- 
+| <nowiki>N<ID></nowiki> || Add '''N'''ew radio ID to list of CC_TRXs. e.g. N1234
+|-
 | d || '''d'''elete all stored radio IDs
 |-
 | l || '''l'''ist all stored radio IDs
