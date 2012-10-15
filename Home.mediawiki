@@ -95,7 +95,7 @@ If a pair request is received from an ID already known to the Nanode then no act
 * We're using the [https://github.com/JackKelly/rfm_edf_ecomanager/issues GitHub Issue tracker] for bug reports and feature requests.
 * If you have a problem with compilation in the Arduino IDE then please turn on "Show verbose output during compilation" in File -> Preferences and copy-and-paste the entire console output into the bug report.
 
-Please note that my ultimate aim is to produce a data logging system suitable for my PhD research and hence I'm afraid I won't have much time to work on features which don't directly relate to my PhD research, sorry.  But please go ahead and fork the code, add a feature and submit a pull request.
+Please note that my ultimate aim is to produce a data logging system suitable for [http://jack-kelly.com/about my PhD research] and hence I'm afraid I won't have much time to work on features which don't directly relate to my PhD research, sorry.  But please go ahead and fork the code, add a feature and submit a pull request.
 
 === Code Style ===
 
