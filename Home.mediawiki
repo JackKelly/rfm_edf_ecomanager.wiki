@@ -90,7 +90,15 @@ If a pair request is received from an ID already known to the Nanode then no act
 
 == Development ==
 
-Please feel free to fork the code, tinker and issue a pull request.  I'm using the [https://github.com/JackKelly/rfm_edf_ecomanager/issues GitHub Issue tracker] for bug reports and feature requests.  However, please note that my ultimate aim is to produce a data logging system suitable for my PhD research and hence I'm afraid I won't have much time to work on features which don't directly relate to my PhD research, sorry.
+Please feel free to fork the code, tinker and issue a pull request. 
+* We're using the [https://github.com/JackKelly/rfm_edf_ecomanager/issues GitHub Issue tracker] for bug reports and feature requests.
+* Code style is roughly the [http://www.python.org/dev/peps/pep-0008 Python PEP8] code style adapted for C++.  i.e.:
+** CamelCase for class names
+** UPPERCASE_WITH_UNDERSCORES for constants
+** lowercase_with_underscores for variables and functions
+** Use 4 spaces for indentation (not tabs)
+
+Please note that my ultimate aim is to produce a data logging system suitable for my PhD research and hence I'm afraid I won't have much time to work on features which don't directly relate to my PhD research, sorry.  But please go ahead and fork the code, add a feature and submit a pull request.
 
 == Protocol Details ==
 
