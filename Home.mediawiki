@@ -10,7 +10,7 @@ The ultimate aim is to build a DIY base station which can talk to an arbitrary n
 
 == Two Types of Wireless Sensor ==
 
-The code makes a fundamental distinction between two types of Current Cost wireless sensor: CC_TX and CC_TRX sensors.  The two types of sensors use fundamentally different protocols.
+The code makes a fundamental distinction between two types of Current Cost wireless sensor: CC_TX and CC_TRX sensors.  The two types of sensors use fundamentally different RF protocols.
 
 === CC_TX ===
 Current Cost transmit-only sensors ("TX" is an abbreviation for "transmitter").  These units can only transmit and hence cannot do any carrier detection; and lost data cannot be re-sent e.g.: 
