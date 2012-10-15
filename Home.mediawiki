@@ -10,17 +10,21 @@ The ultimate aim is to build a DIY base station which can talk to an arbitrary n
 
 == Two Types of Wireless Sensor ==
 
-The code makes a fundamental distinction between two types of Current Cost wireless sensor: CC_TX and CC_TRX sensors.
+The code makes a fundamental distinction between two types of Current Cost wireless sensor: CC_TX and CC_TRX sensors.  The two types of sensors use fundamentally different protocols.
 
 === CC_TX ===
-Current Cost transmit-only sensors ("TX" is an abbreviation for "transmitter"). e.g.: 
+Current Cost transmit-only sensors ("TX" is an abbreviation for "transmitter").  These units can only transmit and hence cannot do any carrier detection; and lost data cannot be re-sent e.g.: 
 * Current Cost IAM
 * Current Cost "Sensable" Whole-House Transmitter
 * EDF whole-house transmitter
 
+The behaviour and protocol of CC_TXs is documented in [[Technical details of Current Cost RF protocol]].
+
 === CC_TRX ===
-CC_TRX transceivers ("TRX" is an abbreviation for "[http://en.wikipedia.org/wiki/Transceiver transceiver]") e.g.:
-* EDF IAMs (these require a "polling" request from the base station to send data)
+CC_TRX transceivers ("TRX" is an abbreviation for "[http://en.wikipedia.org/wiki/Transceiver transceiver]"). These transceivers require a "polling" request from the base station to send data and hence RF collisions can be avoided. e.g.:
+* EDF IAMs 
+
+The behaviour and protocol of CC_TXs is documented in  [[Technical details of the EDF EcoManager and accessories]].
 
 == Introduction to the Behaviour of this Code ==
 
