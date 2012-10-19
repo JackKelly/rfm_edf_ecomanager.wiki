@@ -74,7 +74,7 @@ THESE COMMANDS ARE LIKELY TO CHANGE.
 |-
 | <code>L</code> || '''L'''ist all stored CC_TRX radio IDs
 |-
-| <code>v<level></code> || '''v'''erbose logging threshold. e.g. <code>v0</code>. Only works if code has been compiled with <code>DEBUG</code> defined. The lower the number, the more logging messages. 0=DEBUG, 1=INFO, 2=WARNING (something went wrong but it shouldn't affect us) (default), 3=ERROR (something went wrong badly enough to affect us but we can continue), 4=FATAL (something has blown up and we can't continue).
+| <code>v<level></code> || '''v'''erbose logging threshold. e.g. <code>v0</code>. Only works if code has been compiled with the symbol <code>LOGGING</code> defined. The lower the number, the more logging messages. 0=DEBUG, 1=INFO, 2=WARNING (something went wrong but it shouldn't affect us) (default), 3=ERROR (something went wrong badly enough to affect us but we can continue), 4=FATAL (something has blown up and we can't continue).
 |-
 | <code>k</code> || Only print data from '''k'''nown IDs
 |-
