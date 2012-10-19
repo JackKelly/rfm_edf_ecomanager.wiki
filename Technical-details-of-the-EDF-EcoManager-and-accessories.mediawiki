@@ -193,13 +193,15 @@ The message is repeated twice, around 366ms apart.  There is no ACK by the base 
 
 ==== mode 3) IAM pairing request ====
 
-When an IAM is set to pairing mode it randomly generates a 32-bit UID and broadcasts this with the pairing command every ~2s, for approx. 25s.  When the user selects and pairs this IAM to the base station by selecting a channel, it is sent an acknowledge command by the base station, which stops it broadcasting.
+When an IAM is set to pairing mode it randomly generates a 32-bit UID suggestion and broadcasts this with the pairing command every ~2s, for approx. 25s.  When the user selects and pairs this IAM to the base station by selecting a channel, it is sent an acknowledge command by the base station, which stops it broadcasting and tells the IAM to use that UID from now on.
 
-If the pairing request times out then the IAM appears to keep its original UID.
+If the pairing request times out then the IAM reverts to its original UID.
 
  IAM  -> Pairing req. (CMD=0x434F, CO)   -> Base
  . 2s . 2s . 2s . . .
  Base -> Acknowledge  (CMD=0x414B, AK)   -> IAM
+
+If you poll an IAM while it is in pairing mode then it will respond to polls addressed to the new candidate UID (and not to its old UID), even if the new UID hasn't been acknowledged by the base station.
 
 == Links to EDF Shop ==
 
