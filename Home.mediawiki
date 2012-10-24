@@ -6,7 +6,65 @@ The ultimate aim is to build a DIY base station which can talk to an arbitrary n
 
 == Hardware Requirements ==
 
-* AVR ATMEGA connected to a 433MHz RFM12b e.g. a Nanode
+* The easiest way to get started is to buy a [Nanode Classic](http://www.nanode.eu/products/) and a 433MHz [RFM12b](http://www.hoperf.com/rf_fsk/fsk/21.htm) wireless transceiver.  Note that the Nanode RF kit comes with an 868 MHz RFM12b, which is not what you want.
+* If you build a DIY board, or if you connect an RFM12b to an Arduino, make sure the RFM12b's nFFS pin is set permanently high.
+
+== Installation ==
+
+=== Uploading pre-compiled hex file ===
+
+First change directory into this project's <code>Release/</code> directory.
+
+Uploading to AVR using FTDI serial cable:
+
+<code>
+avrdude -pm328p -carduino -P/dev/ttyUSB0 -b57600 -F -V 
+            -Uflash:w:rfm_edf_ecomanager.hex:a
+</code>
+
+Uploading to AVR using STK500v2 programmer:
+
+<code>
+avrdude -pm328p -cstk500v2 -P/dev/ttyACM0 -Uflash:w:rfm_edf_ecomanager.hex:a
+</code>
+
+=== Building from source ===
+
+==== Using the Arduino IDE ====
+
+With the Arduino IDE closed, place the rfm_edf_ecomanager directory and files into your sketchbook directory. Then start the Arduino IDE and go to Open -> rfm_edf_ecomanager.   Please note that I'm currently using Eclipse 
+to develop this code (not the Arduino IDE).  However, I do try to test in the
+Arduino IDE regularly.  Many thanks to [robomotic](https://github.com/robomotic) for help converting my code to complile in the Arduino IDE.
+
+==== Using Eclipse ====
+
+# Setup Eclipse for Arduino development [http://horrorcoding.altervista.org/arduino-development-with-eclipse-a-step-by-step-tutorial-to-the-basic-setup/ as described by Francesco Rigoni].
+# Clone the git repository into your Eclipse workspace directory
+# Create a new C++ AVR Cross Target Application project called 'rfm_edf_ecomanager'.  Be sure to modify the build settings for this project as described in Francesco's guide.
+
+==== Building without Eclipse or the Arduino IDE ====
+
+I'm afraid building this code isn't especially user-friendly at the moment
+because I'm developing on Eclipse and am using the auto-generated makefile
+at the moment while there's a lot of code churn. If I have time I'll manually
+create a more user friendly makefile.
+
+I haven't tried this so I'm afraid I don't know if this will work but
+here are some pointers.
+
+First, open Release/subdir.mk.  You'll almost certainly need to modify
+the include directories to point to the relevant directories on 
+your system.
+
+Then run:
+
+<code>
+cd Release
+make all
+</code>
+
+Then upload your `rfm_edf_ecomanager.hex` using the "[#uploading-pre-compiled-hex-file Uploading pre-compiled hex file]" instructions above.
+
 
 == Two Types of Wireless Sensor ==
 
@@ -29,6 +87,15 @@ The behaviour and protocol of CC_TXs is documented in  [[Technical details of th
 == Introduction to the Behaviour of this Code ==
 
 The code keeps two separate lists: one of CC_TXs and one of CC_TRXs.  We need a list of CC_TXs so we can learn when each CC_TX is due to transmit and cease any transmissions around the time that we expect a CC_TX to transmit in order to avoid causing RF collisions with CC_TXs (because there is no way to ask for lost data to be reset with CC_TXs).  We need a list of CC_TRXs so we can poll them in order.
+
+=== Quick start guide ===
+
+# Watch the serial port.  On Linux this can be achieved with the command: <code>screen /dev/ttyUSB0 115200</code>
+# All valid received information will be displayed
+# Inform the Nanode how many TXs you have by typing <code>s<N></code> where <code><N></code> is the number of TXs and where <code>s</code> is short for '''s'''et.  Use to <code>S<N></code> command to state the number of TRXs.  Don't worry if you add more sensors later, the code will dynamically expand the space allocated for remembering each type of sensor.  The advantage of telling the system the number of sensors up front is that you can avoid memory fragmentation, which can become an issue if you have many tens of sensors.
+# Now we need to teach the Nanode the specific IDs of our sensors.  This can be done in one of two ways: either press the pairing button on each sensor (and the code will automatically pair with the sensor) or you can state the ID over the serial port using <code>n<ID></code> or <code>N<ID></code> for TXs and TRXs respectively.
+
+Please see the section on serial commands for details of other commands. 
 
 === Data Format ===
 
@@ -61,6 +128,10 @@ THESE COMMANDS ARE LIKELY TO CHANGE.
 | <code>m</code> || '''m'''anual pairing. Turn auto_pair mode off.
 |-
 | <code>p<ID></code> || '''p'''air with ID (only valid in manual pairing mode)*. e.g. <code>p1234</code>
+|-
+| <code>s<SIZE></code> || '''s'''et size of array for CC_TXs*. e.g. <code>s20</code>
+|- 
+| <code>S<SIZE></code> || '''S'''et size of array for CC_TRXs*. e.g. <code>S20</code>
 |-
 | <code>n<ID></code> || Add '''n'''ew radio ID to list of CC_TXs*. e.g. <code>n1234</code>
 |- 
@@ -122,3 +193,23 @@ Please note that my ultimate aim is to produce a data logging system suitable fo
 
 * [[Technical details of Current Cost RF protocol]]
 * [[Technical details of the EDF EcoManager and accessories]]
+
+== Acknowledgements & further reading ==
+
+ * A massive thank you to Graham Murphy, Matt Thorpe and Paul Cooper who helped to decode the Current Cost and EDF RF protocols.
+* Many thanks to the good folks who wrote [https://github.com/jcw/jeelib JeeLib] as it provided lots of help.
+* As did [https://sites.google.com/site/qeewiki/books/avr-guide/spi this tutorial on SPI on AVR devices].
+* If you want an indepth insight into the RFM01 then read the [http://www.hoperf.com/upload/rf/RFM12B.pdf RFM12B.pdf manual] BEFORE or INSTEAD OF [http://www.hoperf.com/upload/rf/RF12B_code.pdf RFM12B_code.pdf] as the latter has far less detail. The only advantage of the RFM12B_code.pdf is that it contains a code example in C.
+* For more details please see [http://jack-kelly.com/taxonomy/term/121 the CurrentCost category on my blog].
+
+== Warranty ==
+
+Sorry to have to shout, but:
+
+THERE IS NO WARRANTY FOR THE PROGRAM, TO THE EXTENT PERMITTED BY APPLICABLE
+LAW. EXCEPT WHEN OTHERWISE STATED IN WRITING THE COPYRIGHT HOLDERS AND/OR OTHER
+PARTIES PROVIDE THE PROGRAM “AS IS” WITHOUT WARRANTY OF ANY KIND, EITHER
+EXPRESSED OR IMPLIED, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE. THE ENTIRE RISK AS TO THE
+QUALITY AND PERFORMANCE OF THE PROGRAM IS WITH YOU. SHOULD THE PROGRAM PROVE
+DEFECTIVE, YOU ASSUME THE COST OF ALL NECESSARY SERVICING, REPAIR OR CORRECTION.
