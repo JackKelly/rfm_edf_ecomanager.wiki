@@ -206,6 +206,10 @@ Please note that my ultimate aim is to produce a data logging system suitable fo
 * If you want an indepth insight into the RFM01 then read the [http://www.hoperf.com/upload/rf/RFM12B.pdf RFM12B.pdf manual] BEFORE or INSTEAD OF [http://www.hoperf.com/upload/rf/RF12B_code.pdf RFM12B_code.pdf] as the latter has far less detail. The only advantage of the RFM12B_code.pdf is that it contains a code example in C.
 * For more details please see [http://jack-kelly.com/taxonomy/term/121 the CurrentCost category on my blog].
 
+== Known issues ==
+
+# Doesn't receive packets from CC IAMs.  See [/JackKelly/rfm_edf_ecomanager/issues/13 issue 13].
+
 == Warranty ==
 
 Sorry to have to shout, but:
