@@ -34,7 +34,7 @@ avrdude -pm328p -cstk500v2 -P/dev/ttyACM0 -Uflash:w:rfm_edf_ecomanager.hex:a
 
 With the Arduino IDE closed, place the rfm_edf_ecomanager directory and files into your sketchbook directory. Then start the Arduino IDE and go to Open -> rfm_edf_ecomanager.   Please note that I'm currently using Eclipse 
 to develop this code (not the Arduino IDE).  However, I do try to test in the
-Arduino IDE regularly.  Many thanks to [robomotic](https://github.com/robomotic) for help converting my code to complile in the Arduino IDE.
+Arduino IDE regularly.  Many thanks to [https://github.com/robomotic robomotic] for help converting my code to compile in the Arduino IDE.
 
 ==== Using Eclipse ====
 
@@ -63,7 +63,7 @@ cd Release
 make all
 </code>
 
-Then upload your `rfm_edf_ecomanager.hex` using the "[https://github.com/JackKelly/rfm_edf_ecomanager/wiki#wiki-Uploading_precompiled_hex_file#wiki-Uploading_precompiled_hex_file Uploading pre-compiled hex file]" instructions above.
+Then upload your `rfm_edf_ecomanager.hex` using the "[https://github.com/JackKelly/rfm_edf_ecomanager/wiki#wiki-Uploading_precompiled_hex_file Uploading pre-compiled hex file]" instructions above.
 
 
 == Two Types of Wireless Sensor ==
