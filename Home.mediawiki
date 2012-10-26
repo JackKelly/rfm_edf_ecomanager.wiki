@@ -158,7 +158,7 @@ THESE COMMANDS ARE LIKELY TO CHANGE.
 | <code>b</code> || Print all received packets, even '''b'''roken ones. Note that broken packets will be displayed as raw packets in hex like this: <code>C FF 80 0 0 0 0 0</code> Packets from CC_TXs will be displayed after being de-manchesterised, even though the demanchesterisation failed. How does the code know if packets are broken? CC_TX packets don't have checksums so we use the manchesterised nature of the data as a primitive validation check (broken packets slip through this validation though). CC_TRX packets have a checksum.
 |}
 
-<nowiki>*</nowiki> Numbers can be decimal e.g. <code>12345</code> (no leading zero), octal e.g. <code>01234</code> (with leading zero) or hex e.g. <code>0xABCD123</code> (with leading <code>0x</code> or <code>0X</code>).  Number input blocks until carriage return <code>'\r'</code> is received (but RF packets will still be received by the interrupt service routine.  But don't take too long to enter the number of the receive buffer will overflow!)
+<nowiki>*</nowiki> Numbers can be decimal e.g. <code>12345</code> (no leading zero), octal e.g. <code>01234</code> (with leading zero) or hex e.g. <code>0xABCD123</code> (with leading <code>0x</code> or <code>0X</code>).  Number input blocks until carriage return <code>'\r'</code> is received (but RF packets will still be received by the interrupt service routine.  But don't take too long to enter the number of the receive buffer will overflow!)  Backspace key does what you'd expect it to do.
 
 Commands are either acknowledged or rejected by <code>ACK</code> or <code>NAK</code> respectively. A short description usually follows the <code>ACK</code> or <code>NAK</code>.
 
