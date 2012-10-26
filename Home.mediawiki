@@ -63,7 +63,7 @@ cd Release
 make all
 </code>
 
-Then upload your `rfm_edf_ecomanager.hex` using the "[[#uploading-pre-compiled-hex-file Uploading|pre-compiled hex file]]" instructions above.
+Then upload your `rfm_edf_ecomanager.hex` using the "[[#uploading-pre-compiled-hex-file|Uploading pre-compiled hex file]]" instructions above.
 
 
 == Two Types of Wireless Sensor ==
