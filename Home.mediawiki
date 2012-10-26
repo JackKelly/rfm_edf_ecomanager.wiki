@@ -141,6 +141,10 @@ THESE COMMANDS ARE LIKELY TO CHANGE.
 |-
 | <code>D</code> || '''D'''elete all stored CC_TRX radio IDs
 |-
+| <code>r<ID></code> || '''r'''emove single CC_TX radio ID*.  e.g. <code>r1234</code>
+|-
+| <code>R<ID></code> || '''R'''emove single CC_TRX radio ID*.  e.g. <code>R1234</code>
+|-
 | <code>l</code> || '''l'''ist all stored CC_TX radio IDs
 |-
 | <code>L</code> || '''L'''ist all stored CC_TRX radio IDs
