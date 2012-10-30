@@ -2,6 +2,7 @@
 
 [http://www.currentcost.com/ Current Cost] designed and manufacture a range of [http://www.edfenergy.com/products-services/for-your-home/ecomanager/ "EcoManager"] energy monitors for the utility company [http://www.edfenergy.com/ EDF].
 
+
 * EcoManager communicates with up to 14 IAMs (Individual Appliance Monitors) and 1 whole-house transmitter
 * The EcoManager and IAMs can both transmit and receive; the whole-house transmitter can only transmit.
 * RFM network ID (synchron word) = 0x2DD4

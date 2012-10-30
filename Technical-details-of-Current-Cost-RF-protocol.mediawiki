@@ -1,6 +1,7 @@
 == Radio Frequency configuration summary ==
 The RF modules used in the Current Cost devices appear to be the HopeRF RFM01 receiver and RFM02 transmitter. In turn, these are based on the RF Monolithics RXC101 and TXC101 devices. The RF side uses FSK modulation, with a nominal centre frequency of 433.90MHz, but this varies due to tolerances. The modules use a data rate of 3918bps and are configured with a baseband bandwidth of 67kHz. 
 
+
 == Air interface ==
 Each packet that is transmitted is prefixed by a preamble byte and a sync word. This is to help to receiver to lock onto the signal and to identify a valid transmission. Failure to include them means the receiver won't see your packet! The preamble pattern is an alternating bit pattern of either 0x55 or 0xAA. The sync word is fixed at 0x2DD4.
 
