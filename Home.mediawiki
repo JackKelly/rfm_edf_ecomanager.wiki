@@ -193,11 +193,6 @@ Please note that my ultimate aim is to produce a data logging system suitable fo
 ** lowercase_with_underscores for variables and functions
 ** Use 4 spaces for indentation (not tabs)
 
-== RF Protocol Details ==
-
-* [[Technical details of Current Cost RF protocol]]
-* [[Technical details of the EDF EcoManager and accessories]]
-
 == Acknowledgements & further reading ==
 
 * A massive thank you to Graham Murphy, Matt Thorpe and Paul Cooper who helped to decode the Current Cost and EDF RF protocols.
