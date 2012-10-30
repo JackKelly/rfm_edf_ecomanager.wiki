@@ -115,9 +115,6 @@ The code sends received data over the serial port in simple JSON format like thi
 * You can send simple commands over serial to control things like the verbosity of output, which packets to report, to control pairing etc. (these are detailed below).
 * The Nanode talks to the host PC over serial at a baud rate of 115200.  If you're using Linux then try the command-line application <code>screen -L /dev/ttyUSB0 115200</code>. 
 
-MANY OF THESE IDEAS ARE NOT YET IMPLEMENTED.
-THESE COMMANDS ARE LIKELY TO CHANGE.
-
 {| class="wikitable"
 |-
 ! scope="col" | Command
