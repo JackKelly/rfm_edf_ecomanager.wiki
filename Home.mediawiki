@@ -76,13 +76,11 @@ Current Cost transmit-only sensors ("TX" is an abbreviation for "transmitter"). 
 * Current Cost "Sensable" Whole-House Transmitter
 * EDF whole-house transmitter
 
-The behaviour and protocol of CC_TXs is documented in [[Technical details of Current Cost RF protocol]].
 
 === CC_TRX ===
 CC_TRX transceivers ("TRX" is an abbreviation for "[http://en.wikipedia.org/wiki/Transceiver transceiver]"). These transceivers require a "polling" request from the base station to send data and hence RF collisions can be avoided. e.g.:
 * EDF IAMs 
 
-The behaviour and protocol of CC_TXs is documented in  [[Technical details of the EDF EcoManager and accessories]].
 
 == Introduction to the Behaviour of this Code ==
 
@@ -101,13 +99,14 @@ Please see the section on serial commands for details of other commands.
 
 The code sends received data over the serial port in simple JSON format like this:
 
- {"id": 2099208062, "t": 8793489, "s0": 10, "state": 1}
- {"id": 639, "t": 8795104, "s0": 0, "s1": 20, "s3": 55}
- {"id": 28, "t": 8796318, "s0": 944}
+ {"type": "tx", "id": 2431, "t": 29048, "sensors": {"1": 0, "2": 0}}
+ {"type": "tx", "id": 2339, "t": 31920, "sensors": {"1": 316}}
+ {"type": "trx", "id": 2200180225, "t": 40274, "sensors": {"1": 0}, "state": 0}
 
+* <code>type</code> is type of wireless transmitter. It can take two values: <code>tx</code> or <code>trx</code>
 * <code>id</code> is the radio ID of the transmitter
 * <code>t</code> is the time in milliseconds when the first byte of the packet arrives. The time is the number of milliseconds since the Nanode was powered on (but note that the ATMEGA's clock isn't very accurate because <code>millis()</code> stops counting when interrupts are disabled e.g. while an interrupt service routine is running; hence this clock falls behind quite rapidly)
-* <code>s<X></code> (where X is 0,1 or 2) is the reported power consumption in watts for sensor X (the Current Cost Sensable TX can accept up to 3 CT clamps)
+* <code>sensors</code> is the reported power consumption in watts for sensor each sensor connected to the transmitter (the Current Cost Sensable TX can accept up to 3 CT clamps). Sensor indices start from 1 not 0.
 * <code>state</code> is the state reported by EDF IAMs (1 == on; 0 == off).
 
 == Serial commands ==
