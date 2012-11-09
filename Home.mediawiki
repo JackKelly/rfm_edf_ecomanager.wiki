@@ -145,6 +145,8 @@ The code sends received data over the serial port in simple JSON format like thi
 |-
 | <code>L</code> || '''L'''ist all stored CC_TRX radio IDs
 |-
+| <code>t</code> || '''t'''imecheck. Just respond with milliseconds since last reset. No ACK.
+|-
 | <code>0<ID></code> || Turn TRX ID off
 |-
 | <code>1<ID></code> || Turn TRX ID on
