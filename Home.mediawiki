@@ -209,7 +209,11 @@ Please note that my ultimate aim is to produce a data logging system suitable fo
 
 == Known issues ==
 
-# Doesn't receive packets from CC IAMs.  See [/JackKelly/rfm_edf_ecomanager/issues/13 issue 13].
+# Struggles to receive packets from CC IAMs.  See [/JackKelly/rfm_edf_ecomanager/issues/13 issue 13].
+
+== Related projects ==
+
+* [/JackKelly/rfm_ecomanager_logger rfm_ecomanager_logger] A Python script specifically designed to interface with RFM_EDF_ECOMANAGER for adding and editing transmitters and then for logging power consumption data to text files.
 
 == Warranty ==
 
