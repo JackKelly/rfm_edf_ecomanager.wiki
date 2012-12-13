@@ -32,7 +32,7 @@ avrdude -pm328p -cstk500v2 -P/dev/ttyACM0 -Uflash:w:rfm_edf_ecomanager.hex:a
 
 ==== Using the Arduino IDE ====
 
-With the Arduino IDE closed, place the rfm_edf_ecomanager directory and files into your sketchbook directory.
+With the Arduino IDE closed, place the rfm_edf_ecomanager directory and files into your sketchbook directory. You will also need to add the [/JackKelly/nanode_rf_utils nanode_rf_utils] library, as per the instructions in that repository's README.md file.
 
 Then start the Arduino IDE and go to Open -> rfm_edf_ecomanager.   Please note that I'm currently using Eclipse to develop this code (not the Arduino IDE).  However, I do try to test in the
 Arduino IDE regularly.  Many thanks to [/robomotic robomotic] for help converting my code to compile in the Arduino IDE.
@@ -40,6 +40,7 @@ Arduino IDE regularly.  Many thanks to [/robomotic robomotic] for help convertin
 ==== Using Eclipse ====
 
 # Setup Eclipse for Arduino development [http://horrorcoding.altervista.org/arduino-development-with-eclipse-a-step-by-step-tutorial-to-the-basic-setup/ as described by Francesco Rigoni].
+# Add the [/JackKelly/nanode_rf_utils nanode_rf_utils] library, as per the instructions in that repository's README.md file.
 # Clone the rfm_edf_ecomanager git repository into your Eclipse workspace directory
 # Create a new C++ AVR Cross Target Application project called 'rfm_edf_ecomanager'.  Be sure to modify the build settings for this project as described in Francesco's guide.
 
