@@ -4,6 +4,7 @@ I need to monitor the power consumption of every appliance in my home (for [http
 
 The ultimate aim is to build a DIY base station which can talk to an arbitrary number of EDF IAMs and a small number (say 0-3) CC transmitters.  The idea is that the Nanode will connect to a PC which will log data.  The Nanode should do the bare minimum to allow software running on a PC to perform its data logging function.
 
+
 == Hardware Requirements ==
 
 * The easiest way to get started is to buy a [http://www.nanode.eu/products/ Nanode Classic] and a 433MHz [http://www.hoperf.com/rf_fsk/fsk/21.htm RFM12b] wireless transceiver.  Note that the Nanode RF kit comes with an 868 MHz RFM12b, which is not what you want.
