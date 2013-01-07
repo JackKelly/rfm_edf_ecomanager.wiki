@@ -26,6 +26,7 @@ Prices from Jan 2013.  Prices ex VAT.
 === Sensor hardware ===
 * [http://shop.openenergymonitor.com/100a-max-clip-on-current-sensor-ct/ YHDC SCT-013-000 CT clamp £8.33]
 * [http://shop.openenergymonitor.com/ac-ac-adapter-uk-plug/ AC-AC adapter £8.33]
+* [https://shop.edfenergy.com/Item.aspx?id=540&CategoryID=1 EDF EcoManager Transmitter Plug £12.49]
 * TODO: resistors, diodes, 3.5mm jack
 
 == Installation ==
