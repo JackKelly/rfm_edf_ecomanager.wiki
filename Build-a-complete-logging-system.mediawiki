@@ -49,9 +49,10 @@ Prices from Jan 2013.  Prices ex VAT.
 ## <code>sudo reboot</code>
 # Packages to install:
 ## <code>sudo apt-get update && sudo apt-get upgrade</code>
-## <code>sudo apt-get install git python-matplotlib emacs24-nox avrdude</code> (emacs is entirely optional. avrdude is only required if you want to be able to program your Nanode from your logging box)
+## <code>sudo apt-get install git python-matplotlib emacs24-nox avrdude</code> (matplotlib is only required if you plan to use [https://github.com/JackKelly/powerstats powerstats]. emacs is entirely optional. avrdude is only required if you want to be able to program your Nanode from your logging box)
 # Download software for logging data from the Nanode:
 ## <code>mkdir ~/workingcopies && cd ~/workingcopies</code>
-## <code>git clone git://github.com/JackKelly/babysitter.git</code>
-## <code>git clone git://github.com/JackKelly/powerstats.git</code>
-## <code>git clone git://github.com/JackKelly/rfm_ecomanager_logger.git</code>
+## <code>git clone git://github.com/JackKelly/rfm_ecomanager_logger.git</code> (used for logging data)
+## <code>git clone git://github.com/JackKelly/rfm_edf_ecomanager.git</code> (only required if you need to program your Nanode)
+## <code>git clone git://github.com/JackKelly/babysitter.git</code> (optional. used for keeping an eye on rfm_ecomanager_logger and sending an email if things go wrong; and also sends a daily heartbeat)
+## <code>git clone git://github.com/JackKelly/powerstats.git</code> (optional. used for creating useful statistics describing the data logged by rfm_ecomanager_logger and for drawing graphs)
