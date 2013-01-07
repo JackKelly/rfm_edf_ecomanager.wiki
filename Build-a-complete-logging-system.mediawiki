@@ -14,17 +14,29 @@ Prices from Jan 2013.  Prices ex VAT.
 * Power lead
 
 === Nanode ===
+(RS Components stock numbers in brackets)
+
 * [http://shop.openenergymonitor.com/nanoderf-smt-433mhz-pre-assembled/ NanodeRF SMT 433MHz pre-assembled £29.17]
 * [http://shop.openenergymonitor.com/programmer-usb-to-serial-uart/ USB to serial UART adapter £5.83]
-* 433MHz whip antenna SMA
-* SMA female connector
+* 433MHz whip antenna SMA (542535)
+* SMA female connector (5120036)
+* 50 ohm aerial cable (2228610)
+* Stick-on PCB mounts (220771)
 
 === Sensor hardware ===
 * [http://shop.openenergymonitor.com/100a-max-clip-on-current-sensor-ct/ YHDC SCT-013-000 CT clamp £8.33]
 * [http://shop.openenergymonitor.com/ac-ac-adapter-uk-plug/ AC-AC adapter £8.33]
 * TODO: resistors, diodes, 3.5mm jack
 
-== Install software on Atom PC ==
+== Installation ==
+
+=== Hardware ===
+
+# Drill a hole in the top of the Atom PC's case lid for the SMA connector (make sure you dust off any remaining metal fragments).
+# Connect the SMA connector to the Nanode's aerial using 50 ohm cable.
+# Build the Atom PC
+
+=== Software ===
 
 # Install Ubuntu Server 64-bit.  Install Open SSH server (which can be done towards the end of the Ubuntu Server installation).
 # The PowerVR-based GMA3600 on the Atom D2700 is poorly supported on Linux. To get the terminal to work we need to disable LVDS (taken from [http://ubuntuforums.org/showthread.php?t=1953734&highlight=intel%20gma%203650&page=10 here]):
