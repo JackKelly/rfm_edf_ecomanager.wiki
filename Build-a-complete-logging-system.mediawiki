@@ -5,15 +5,24 @@ Prices from Jan 2013.  Prices ex VAT.
 === Atom PC with WiFi ===
 (eBuyer quickfind in brackets)
 
-* Intel BOXD2700MUD D2700 2.13GHz 5.1 Channel Audio VGA DVI Mini-ITX Motherboard ([http://www.ebuyer.com/318725-desktop-board-d2700-2-13ghz-1m-box-boxd2700mud 318725]) £48.28
+* Intel BOXD2700MUD D2700 2.13GHz 5.1 Channel Audio VGA DVI Mini-ITX Motherboard ([http://www.ebuyer.com/318725-desktop-board-d2700-2-13ghz-1m-box-boxd2700mud 318725]) £48.28 (comes with Intel Adom D2700 on-board and a SATA cable)
 * Crucial 1GB DDR3 1333Mhz Memory Module CL9 1.5V Unbuffered Non-ECC ([http://www.ebuyer.com/product/248654 248654]) £4.99
 * Tenda Wireless-N300 PCI Adapter ([http://www.ebuyer.com/product/155641 155641]) £6.65
 * TRAVELSTAR Z5K320 320GB SATA - 2.5IN 7MM 5400RPM HTS543232A7A384 ([http://www.ebuyer.com/product/245062 245062]) £28.75
-* CIT MTX-003B Black ITX Case 300W PSU ([http://www.ebuyer.com/product/247134 247134]) £29.15 (discontinued? Available from other suppliers)
+* CIT MTX-003B Black ITX Case 300W PSU ([http://www.ebuyer.com/product/247134 247134]) £29.15 (discontinued? Available from other suppliers) (quite a noisy PSU fan and the WiFi PCI card doesn't sit fully in its slot but it seems to work fine)
 * 2.5" to 3.5" HDD adapter
 * Power lead
 
 === Nanode ===
+* [http://shop.openenergymonitor.com/nanoderf-smt-433mhz-pre-assembled/ NanodeRF SMT 433MHz pre-assembled £29.17]
+* [http://shop.openenergymonitor.com/programmer-usb-to-serial-uart/ USB to serial UART adapter £5.83]
+* 433MHz whip antenna SMA
+* SMA female connector
+
+=== Sensor hardware ===
+* [http://shop.openenergymonitor.com/100a-max-clip-on-current-sensor-ct/ YHDC SCT-013-000 CT clamp £8.33]
+* [http://shop.openenergymonitor.com/ac-ac-adapter-uk-plug/ AC-AC adapter £8.33]
+* TODO: resistors, diodes, 3.5mm jack
 
 == Install software on Atom PC ==
 
