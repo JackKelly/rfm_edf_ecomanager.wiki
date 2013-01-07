@@ -64,16 +64,23 @@ Create a udev rules file.  <code>sudo nano /etc/udev/rules.d/nanode.rules</code>
 
 === Install rfm_edf_ecomanager on Nanode (if necessary) ===
 
+# <code>cd ~/workingcopies</code>
 # <code>git clone git://github.com/JackKelly/rfm_edf_ecomanager.git</code>
-* [https://github.com/JackKelly/rfm_edf_ecomanager/wiki#wiki-Uploading_precompiled_hex_file Upload pre-compiled hex file]
+# [https://github.com/JackKelly/rfm_edf_ecomanager/wiki#wiki-Uploading_precompiled_hex_file Upload pre-compiled hex file]
 
 === Setup rfm_ecomanager_logger ===
-* <code>git clone git://github.com/JackKelly/rfm_ecomanager_logger.git</code>
+
+# <code>cd ~/workingcopies</code>
+# <code>git clone git://github.com/JackKelly/rfm_ecomanager_logger.git</code>
+# <code>cd rfm_ecomanager_logger</code>
+# <code>./rfm_ecomanager_logger.py --edit</code> Create radioIDs.pkl file giving a name a data file for each EDF or Current Cost sensor.
+# <code>./rfm_ecomanager_logger.py</code> Start logging data.
 
 === Optional: setup babysitter to monitor logger ===
 Optional. babysitter is used for keeping an eye on rfm_ecomanager_logger and sending an email if things go wrong; and also sends a daily heartbeat
 
-* <code>git clone git://github.com/JackKelly/babysitter.git</code> 
+# <code>cd ~/workingcopies</code>
+# <code>git clone git://github.com/JackKelly/babysitter.git</code> 
 
 === Optional: setup powerstats ===
 Optional. powerstats is used for creating useful statistics describing the data logged by rfm_ecomanager_logger and for drawing graphs
