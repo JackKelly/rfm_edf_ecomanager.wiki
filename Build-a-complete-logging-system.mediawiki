@@ -1,0 +1,13 @@
+== Atom logging PC ==
+
+# I used an Intel Atom D2700.
+# Install Ubuntu Server.  Install Open SSH server (which can be done towards the end of the Ubuntu Server installation).
+# The PowerVR-based GMA3600 on the Atom D2700 is poorly supported on Linux. To get the terminal to work we need to disable LVDS (taken from [http://ubuntuforums.org/showthread.php?t=1953734&highlight=intel%20gma%203650&page=10 here]):
+## SSH into your new Atom box.
+## <code>sudo nano /etc/default/grub</code>
+## Add <code>video=LVDS-1:d</code> to <code>GRUB_CMDLINE_LINUX_DEFAULT</code>.
+## Save and exit nano
+## <code>sudo update-grub</code>
+# Packages to install:
+## <code>sudo apt-get update && sudo apt-get upgrade</code>
+## <code>sudo apt-get install git python-matplotlib emacs24-nox avrdude</code> (emacs is entirely optional. avrdude is only required if you want to be able to program your Nanode from your logging box)
