@@ -1,4 +1,21 @@
-== Atom logging PC ==
+== Shopping list ==
+
+Prices from Jan 2013.  Prices ex VAT.
+
+=== Atom PC with WiFi ===
+(eBuyer quickfind in brackets)
+
+* Intel BOXD2700MUD D2700 2.13GHz 5.1 Channel Audio VGA DVI Mini-ITX Motherboard ([http://www.ebuyer.com/318725-desktop-board-d2700-2-13ghz-1m-box-boxd2700mud 318725]) £48.28
+* Crucial 1GB DDR3 1333Mhz Memory Module CL9 1.5V Unbuffered Non-ECC ([http://www.ebuyer.com/product/248654 248654]) £4.99
+* Tenda Wireless-N300 PCI Adapter ([http://www.ebuyer.com/product/155641 155641]) £6.65
+* TRAVELSTAR Z5K320 320GB SATA - 2.5IN 7MM 5400RPM HTS543232A7A384 ([http://www.ebuyer.com/product/245062 245062]) £28.75
+* CIT MTX-003B Black ITX Case 300W PSU ([http://www.ebuyer.com/product/247134 247134]) £29.15 (discontinued? Available from other suppliers)
+* 2.5" to 3.5" HDD adapter
+* Power lead
+
+=== Nanode ===
+
+== Install software on Atom PC ==
 
 # I used an Intel Atom D2700.
 # Install Ubuntu Server.  Install Open SSH server (which can be done towards the end of the Ubuntu Server installation).
