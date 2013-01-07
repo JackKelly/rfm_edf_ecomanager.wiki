@@ -65,6 +65,7 @@ Create a udev rules file.  <code>sudo nano /etc/udev/rules.d/nanode.rules</code>
 === Install rfm_edf_ecomanager on Nanode (if necessary) ===
 
 # <code>git clone git://github.com/JackKelly/rfm_edf_ecomanager.git</code>
+* [https://github.com/JackKelly/rfm_edf_ecomanager/wiki#wiki-Uploading_precompiled_hex_file Upload pre-compiled hex file]
 
 === Setup rfm_ecomanager_logger ===
 * <code>git clone git://github.com/JackKelly/rfm_ecomanager_logger.git</code>
