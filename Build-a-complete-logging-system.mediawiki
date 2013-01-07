@@ -5,7 +5,7 @@ Prices from Jan 2013.  Prices ex VAT.
 === Atom PC with WiFi ===
 (eBuyer quickfind in brackets)
 
-* Intel BOXD2700MUD D2700 2.13GHz 5.1 Channel Audio VGA DVI Mini-ITX Motherboard ([http://www.ebuyer.com/318725-desktop-board-d2700-2-13ghz-1m-box-boxd2700mud 318725]) £48.28 (comes with Intel Adom D2700 on-board and a SATA cable)
+* Intel BOXD2700MUD D2700 2.13GHz 5.1 Channel Audio VGA DVI Mini-ITX Motherboard ([http://www.ebuyer.com/318725-desktop-board-d2700-2-13ghz-1m-box-boxd2700mud 318725]) £48.28 (comes with Intel Adom D2700 on-board and a SATA cable. NOTE: the PowerVR-based GMA3600 on the Atom D2700 is poorly supported on Linux so this Atom motherboard is only appropriate for a headless logging system: don't expect to run a fully-fledged X-windows system)
 * Crucial 1GB DDR3 1333Mhz Memory Module CL9 1.5V Unbuffered Non-ECC ([http://www.ebuyer.com/product/248654 248654]) £4.99
 * Tenda Wireless-N300 PCI Adapter ([http://www.ebuyer.com/product/155641 155641]) £6.65
 * TRAVELSTAR Z5K320 320GB SATA - 2.5IN 7MM 5400RPM HTS543232A7A384 ([http://www.ebuyer.com/product/245062 245062]) £28.75
@@ -26,8 +26,7 @@ Prices from Jan 2013.  Prices ex VAT.
 
 == Install software on Atom PC ==
 
-# I used an Intel Atom D2700.
-# Install Ubuntu Server.  Install Open SSH server (which can be done towards the end of the Ubuntu Server installation).
+# Install Ubuntu Server 64-bit.  Install Open SSH server (which can be done towards the end of the Ubuntu Server installation).
 # The PowerVR-based GMA3600 on the Atom D2700 is poorly supported on Linux. To get the terminal to work we need to disable LVDS (taken from [http://ubuntuforums.org/showthread.php?t=1953734&highlight=intel%20gma%203650&page=10 here]):
 ## SSH into your new Atom box.
 ## <code>sudo nano /etc/default/grub</code>
