@@ -38,6 +38,18 @@ Prices from Jan 2013.  Prices ex VAT.
 # Connect the SMA connector to the Nanode's aerial using 50 ohm cable.
 # Build the Atom PC
 
+=== Atom PC build order ===
+
+# Take top off case
+# Remove HDD bracket
+# Fit back plate
+# Fit motherboard
+# Fit WiFi aerial cable
+# Fit WiFi mini PCIe card & connect to aerial cable
+# Fit cables from case to motherboard
+# Fit HDD to bracket and install in case and fit cables
+
+
 === Software ===
 
 # Install Ubuntu Server 64-bit.  Install Open SSH server (which can be done towards the end of the Ubuntu Server installation).
