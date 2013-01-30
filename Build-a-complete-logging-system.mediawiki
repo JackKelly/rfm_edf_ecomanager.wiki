@@ -54,7 +54,7 @@ Prices from Jan 2013.  Prices ex VAT.
 
 # Install [http://downloadcenter.intel.com/SearchResult.aspx?lang=eng&ProductFamily=Desktop+Boards&ProductLine=Intel%C2%AE+NM10+Chipset+Family+Boards&ProductProduct=Intel%C2%AE+Desktop+Board+DN2800MT&DownloadType=BIOS latest firmware for DN2800MT]
 # Install Ubuntu Server 64-bit.  Install Open SSH server (which can be done towards the end of the Ubuntu Server installation).
-# The PowerVR-based GMA3600 graphics on the Atom D2700 is poorly supported on Linux. To get the terminal to work we need to disable LVDS (taken from [http://ubuntuforums.org/showthread.php?t=1953734&highlight=intel%20gma%203650&page=10 here]):
+# The PowerVR-based GMA3600 graphics on the Atom D2700 / D2800 is poorly supported on Linux. To get the terminal to work we need to disable LVDS (taken from [http://ubuntuforums.org/showthread.php?t=1953734&highlight=intel%20gma%203650&page=10 here]):
 ## SSH into your new Atom box.
 ## <code>sudo nano /etc/default/grub</code>
 ## Add <code>video=LVDS-1:d</code> to <code>GRUB_CMDLINE_LINUX_DEFAULT</code>.
@@ -64,7 +64,12 @@ Prices from Jan 2013.  Prices ex VAT.
 # Packages to install:
 ## <code>sudo apt-get update && sudo apt-get upgrade</code>
 ## <code>sudo apt-get install git python-matplotlib emacs24-nox avrdude</code> (matplotlib is only required if you plan to use [https://github.com/JackKelly/powerstats powerstats]. emacs is entirely optional. avrdude is only required if you want to be able to program your Nanode from your logging box)
-# <code>mkdir ~/workingcopies && cd ~/workingcopies</code>
+# We'll use a new unix group called <code>data</code> who will be able to write data and update our repositories:
+## <code>sudo groupadd data</code>
+## Add yourself to the data group: <code>sudo adduser <USERNAME> data</code>
+## <code>sudo mkdir /data /usr/local/logging</code>
+## <code>sudo chgrp data /data /usr/local/logging</code>
+## <code>sudo chmod g+w /data /usr/local/logging</code>
 
 === Set udev rules to allow access to Nanode ===
 Create a udev rules file.  <code>sudo nano /etc/udev/rules.d/nanode.rules</code>  Copy and paste this text into the file:
@@ -77,13 +82,13 @@ Create a udev rules file.  <code>sudo nano /etc/udev/rules.d/nanode.rules</code>
 
 === Install rfm_edf_ecomanager on Nanode (if necessary) ===
 
-# <code>cd ~/workingcopies</code>
+# <code>cd /usr/local/logging</code>
 # <code>git clone git://github.com/JackKelly/rfm_edf_ecomanager.git</code>
 # [https://github.com/JackKelly/rfm_edf_ecomanager/wiki#wiki-Uploading_precompiled_hex_file Upload pre-compiled hex file]
 
 === Setup rfm_ecomanager_logger ===
 
-# <code>cd ~/workingcopies</code>
+# <code>cd /usr/local/logging</code>
 # <code>git clone git://github.com/JackKelly/rfm_ecomanager_logger.git</code>
 # <code>cd rfm_ecomanager_logger</code>
 # Provide a name and channel number for each EDF or CurrentCost sensor: <code>./rfm_ecomanager_logger.py --edit</code> This will guide you through the creation of a radioIDs.pkl file.
@@ -92,7 +97,7 @@ Create a udev rules file.  <code>sudo nano /etc/udev/rules.d/nanode.rules</code>
 === Optional: setup babysitter to monitor logger ===
 Optional. [https://github.com/JackKelly/babysitter babysitter] is used for keeping an eye on rfm_ecomanager_logger and sending an email if things go wrong; and also sends a daily heartbeat
 
-# <code>cd ~/workingcopies</code>
+# <code>cd /usr/local/logging</code>
 # <code>git clone git://github.com/JackKelly/babysitter.git</code> 
 
 === Optional: setup powerstats ===
