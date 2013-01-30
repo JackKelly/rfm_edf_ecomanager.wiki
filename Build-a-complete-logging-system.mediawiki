@@ -94,6 +94,25 @@ Create a udev rules file.  <code>sudo nano /etc/udev/rules.d/nanode.rules</code>
 # Provide a name and channel number for each EDF or CurrentCost sensor: <code>./rfm_ecomanager_logger.py --edit</code> This will guide you through the creation of a radioIDs.pkl file.
 # Start logging data: <code>./rfm_ecomanager_logger.py</code> 
 
+==== Setup environment variables to use lm script ====
+
+rfm_ecomanager_logger provides a bash script called <code>lm</code> which provides a handy way to update all associated git repositories, start rfm_ecomanager_logger and babysitter, stop, print data etc.  For this script to work, we much set some environment variables.
+
+<code>sudo emacs /etc/environment</code>
+
+Add the following lines to the top of the file:
+  RFM_ECOMANAGER_LOGGER_DIR="/usr/local/logging/rfm_ecomanager_logger"
+  POWERSTATS_DIR="/usr/local/logging/powerstats"
+  BABYSITTER_DIR="/usr/local/logging/babysitter"
+  RFM_EDF_ECOMANAGER_DIR="/usr/local/logging/rfm_edf_ecomanager"
+  SND_CARD_POWER_METER_DIR="/usr/local/logging/snd_card_power_meter"
+  DATA_DIR="/data"
+
+And add $RFM_ECOMANAGER_LOGGER_DIR to PATH so PATH looks something like this:
+  PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:$RFM_ECOMANAGER_LOGGER_DIR"
+
+
+
 === Optional: setup babysitter to monitor logger ===
 Optional. [https://github.com/JackKelly/babysitter babysitter] is used for keeping an eye on rfm_ecomanager_logger and sending an email if things go wrong; and also sends a daily heartbeat
 
