@@ -76,9 +76,11 @@ Create a udev rules file.  <code>sudo nano /etc/udev/rules.d/nanode.rules</code>
  SUBSYSTEM!="usb_device", ACTION!="add", GOTO="nanode_rules_end"
  
  # the following rule should be all on one line
- ATTRS{idVendor}=="0403", ATTRS{idProduct}=="6001", MODE="660", GROUP:="plugdev"
+ ATTRS{idVendor}=="10c4", ATTRS{idProduct}=="ea60", MODE="660", GROUP:="plugdev"
  
  LABEL="nanode_rules_end"
+
+Unplug your Nanode and plug it back in and you should have access to it.  If this doesn't work then you might need to modify the idVendor and idProduct numbers.  You can find the correct numbers by running <code>lsusb</code>.
 
 === Install rfm_edf_ecomanager on Nanode (if necessary) ===
 
