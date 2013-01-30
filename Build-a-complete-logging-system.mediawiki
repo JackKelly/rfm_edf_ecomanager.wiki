@@ -64,7 +64,7 @@ Prices from Jan 2013.  Prices ex VAT.
 ## <code>sudo reboot</code>
 # Packages to install:
 ## <code>sudo apt-get update && sudo apt-get upgrade</code>
-## <code>sudo apt-get install git python-matplotlib emacs24-nox avrdude</code> (matplotlib is only required if you plan to use [https://github.com/JackKelly/powerstats powerstats]. emacs is entirely optional. avrdude is only required if you want to be able to program your Nanode from your logging box)
+## <code>sudo apt-get install git python-matplotlib emacs24-nox avrdude wireless-tools wpasupplicant</code> (matplotlib is only required if you plan to use [https://github.com/JackKelly/powerstats powerstats]. emacs is entirely optional. avrdude is only required if you want to be able to program your Nanode from your logging box)
 # We'll use a new unix group called <code>data</code> who will be able to write data and update our repositories:
 ## <code>sudo groupadd data</code>
 ## Add yourself to the data group: <code>sudo adduser <USERNAME> data</code>
