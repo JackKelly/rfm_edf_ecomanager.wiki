@@ -57,7 +57,8 @@ Prices from Jan 2013.  Prices ex VAT.
 # The PowerVR-based GMA3600 graphics on the Atom D2700 / D2800 is poorly supported on Linux. To get the terminal to work we need to disable LVDS (taken from [http://ubuntuforums.org/showthread.php?t=1953734&highlight=intel%20gma%203650&page=10 here]):
 ## SSH into your new Atom box.
 ## <code>sudo nano /etc/default/grub</code>
-## Add <code>video=LVDS-1:d</code> to <code>GRUB_CMDLINE_LINUX_DEFAULT</code>.
+## Set <code>GRUB_CMDLINE_LINUX_DEFAULT="video=LVDS-1:d"</code> (delete splash and quiet).
+## Uncomment <code>GRUB_TERMINAL=console</code>
 ## Save and exit nano
 ## <code>sudo update-grub</code>
 ## <code>sudo reboot</code>
