@@ -109,7 +109,7 @@ Add the following lines to the top of the file:
   DATA_DIR="/data"
 
 And add $RFM_ECOMANAGER_LOGGER_DIR to PATH so PATH looks something like this:
-  PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:$RFM_ECOMANAGER_LOGGER_DIR"
+  PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/usr/local/logging/rfm_ecomanager_logger"
 
 
 
