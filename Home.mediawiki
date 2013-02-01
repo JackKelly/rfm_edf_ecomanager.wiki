@@ -69,6 +69,9 @@ make all
 
 Then upload your `rfm_edf_ecomanager.hex` using the "[/JackKelly/rfm_edf_ecomanager/wiki#wiki-Uploading_precompiled_hex_file Uploading pre-compiled hex file]" instructions above.
 
+==== Build variables ====
+
+Compile with <code>LOGGING</code> set to enable logging to the serial terminal (verbosity can be controlled using the <code>v</code> command: see the section on [https://github.com/JackKelly/rfm_edf_ecomanager/wiki#wiki-Serial_commands Serial commands]).  With <code>LOGGING</code> enabled, the program takes up about 82% of the available flash memory; with <code>LOGGING</code> disabled, the code takes up 69%.
 
 == Two Types of Wireless Sensor ==
 
