@@ -1,4 +1,3 @@
-
 == Motivation and Aims ==
 
 I need to monitor the power consumption of every appliance in my home (for [http://jack-kelly.com/about my academic research on smart meter disaggregation]).  I tried using 30 Current Cost IAMs (with 4 EnviR receivers) but this setup suffered from lost data due to RF collisions.  So I now plan to use 30 EDF IAMs to monitor appliances, plus 3 Current Cost whole-house transmitters to monitor things like my boiler and kitchen ceiling lights.  EDF IAMs differ from CC IAMs in that the EDF units wait to be polled before transmitting data and hence we should be able to avoid RF collisions. But the EDF EcoManager "base" can only handle 14 EDF IAMs; and there's little point using multiple EcoManagers (because then we'll get collisions again) so I need to build my own base station for EDF IAMs.
@@ -72,6 +71,10 @@ Then upload your `rfm_edf_ecomanager.hex` using the "[/JackKelly/rfm_edf_ecomana
 ==== Build variables ====
 
 Compile with <code>LOGGING</code> set to enable logging to the serial terminal (verbosity can be controlled using the <code>v</code> command: see the section on [https://github.com/JackKelly/rfm_edf_ecomanager/wiki#wiki-Serial_commands Serial commands]).  With <code>LOGGING</code> enabled, the program takes up about 82% of the available flash memory; with <code>LOGGING</code> disabled, the code takes up 69%.
+
+=== Setting up a complete logging system ===
+
+See [https://github.com/JackKelly/rfm_ecomanager_logger/wiki/Build-a-complete-logging-system "Build a complete logging system"] for a step-by-step guide to building a complete power data logging system using rfm_edf_ecomanager.
 
 == Two Types of Wireless Sensor ==
 
