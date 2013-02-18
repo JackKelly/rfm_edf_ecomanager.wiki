@@ -144,15 +144,15 @@ You'll need to create an [http://linux.die.net/man/5/rsyncd.conf ~/.rsyncd/rsync
   filter = + *.dat
   transfer logging = true
   refuse options = delete
-
+  
   read only = no
   list = yes
   secrets file = /HOME/DIR/.rsyncd/PASSWORDS_FILE
-
+  
   [USER1]
   path = /DATA/PATH/ON/SERVER/USER1
   auth users = USER1
-
+  
   [USER2]
   path = /DATA/PATH/ON/SERVER/USER2
   auth users = USER2
