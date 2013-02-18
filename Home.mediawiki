@@ -1,13 +1,13 @@
 == Motivation and Aims ==
 
-I need to monitor the power consumption of every appliance in my home (for [http://jack-kelly.com/about my academic research on smart meter disaggregation]).  I tried using 30 Current Cost IAMs (with 4 EnviR receivers) but this setup suffered from lost data due to RF collisions.  So I now plan to use 30 EDF IAMs to monitor appliances, plus 3 Current Cost whole-house transmitters to monitor things like my boiler and kitchen ceiling lights.  EDF IAMs differ from CC IAMs in that the EDF units wait to be polled before transmitting data and hence we should be able to avoid RF collisions. But the EDF EcoManager "base" can only handle 14 EDF IAMs; and there's little point using multiple EcoManagers (because then we'll get collisions again) so I need to build my own base station for EDF IAMs.
+I need to monitor the power consumption of every appliance in my home (for [http://jack-kelly.com/about my academic research on smart meter disaggregation]).  I tried using 30 Current Cost IAMs (with 4 EnviR receivers) but this setup suffered from lost data due to RF collisions.  So I now plan to use 30 EDF IAMs to monitor appliances, plus 3 Current Cost whole-house transmitters to monitor things like my boiler and kitchen ceiling lights.  EDF IAMs differ from CC IAMs in that the EDF units wait to be polled before transmitting data and hence we should be able to avoid RF collisions. But the EDF EcoManager "base" can only handle 14 EDF IAMs and only reports data over XML once a minute; and there's little point using multiple EcoManagers (because this setup will suffer from collisions) so I need to build my own base station for EDF IAMs.
 
-The ultimate aim is to build a DIY base station which can talk to an arbitrary number of EDF IAMs and a small number (say 0-3) CC transmitters.  The idea is that the Nanode will connect to a PC which will log data.  The Nanode should do the bare minimum to allow software running on a PC to perform its data logging function.
+The ultimate aim is to build a DIY base station which can talk to an arbitrary number of EDF IAMs and a small number (say 0-3) CC transmitters.  The idea is that the Nanode will connect to a PC which will log data using [https://github.com/JackKelly/rfm_ecomanager_logger/ rfm_ecomanager_logger].  The Nanode should do the bare minimum to allow software running on a PC to perform its data logging function.
 
 
 == Hardware Requirements ==
 
-* The easiest way to get started is to buy a [http://www.nanode.eu/products/ Nanode Classic] and a 433MHz [http://www.hoperf.com/rf_fsk/fsk/21.htm RFM12b] wireless transceiver.  Note that the Nanode RF kit comes with an 868 MHz RFM12b, which is not what you want.
+* The easiest way to get started is to buy a [http://www.nanode.eu/products/ Nanode Classic] and a 433MHz [http://www.hoperf.com/rf_fsk/fsk/21.htm RFM12b] wireless transceiver.  Note that the Nanode RF kit comes with an 868 MHz RFM12b, which is not what you want.  Or buy a [http://shop.openenergymonitor.com/nanoderf-smt-433mhz-pre-assembled/ pre-built 433MHz SMT Nanode].
 * If you build a DIY board, or if you connect an RFM12b to an Arduino, make sure the RFM12b's nFFS pin is set permanently high.
 
 == Installation ==
