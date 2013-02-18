@@ -134,35 +134,38 @@ Add the following line (this will run the script at 6:15am every morning):
 
 You'll need to create an [http://linux.die.net/man/5/rsyncd.conf ~/.rsyncd/rsyncd.conf] file which looks something like this:
 
-  max connections = 6
-  log file = /HOME/DIR/.rsyncd/rsyncd.log
-  lock file = /HOME/DIR/.rsyncd/rsyncd.lock
-  pid file = /HOME/DIR/.rsyncd/rsyncd.pid
-  timeout = 300
-  use chroot = no
-  port = <PORT>
-  filter = + *.dat
-  transfer logging = true
-  refuse options = delete
-  
-  read only = no
-  list = yes
-  secrets file = /HOME/DIR/.rsyncd/PASSWORDS_FILE
-  
-  [USER1]
-  path = /DATA/PATH/ON/SERVER/USER1
-  auth users = USER1
-  
-  [USER2]
-  path = /DATA/PATH/ON/SERVER/USER2
-  auth users = USER2
+ 
+ max connections = 6
+ log file = /HOME/DIR/.rsyncd/rsyncd.log
+ lock file = /HOME/DIR/.rsyncd/rsyncd.lock
+ pid file = /HOME/DIR/.rsyncd/rsyncd.pid
+ timeout = 300
+ use chroot = no
+ port = <PORT>
+ filter = + *.dat
+ transfer logging = true
+ refuse options = delete
+ 
+ read only = no
+ list = yes
+ secrets file = /HOME/DIR/.rsyncd/PASSWORDS_FILE
+ 
+ [USER1]
+ path = /DATA/PATH/ON/SERVER/USER1
+ auth users = USER1
+ 
+ [USER2]
+ path = /DATA/PATH/ON/SERVER/USER2
+ auth users = USER2
 
 Then create and populate the /HOME/DIR/.rsyncd/PASSWORDS_FILE
 
 Finally, start the server with
-  rsync --daemon --config=/HOME/DIR.rsyncd/rsyncd.conf
+
+ 
+ rsync --daemon --config=/HOME/DIR.rsyncd/rsyncd.conf
   
 More info:
 
-* http://rsync.samba.org/ftp/rsync/rsync.html
-* http://linux.die.net/man/5/rsyncd.conf
+* [http://rsync.samba.org/ftp/rsync/rsync.html]
+* [http://linux.die.net/man/5/rsyncd.conf]
