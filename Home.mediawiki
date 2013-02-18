@@ -72,7 +72,13 @@ Then upload your `rfm_edf_ecomanager.hex` using the "[/JackKelly/rfm_edf_ecomana
 
 Compile with <code>LOGGING</code> set to enable logging to the serial terminal (verbosity can be controlled using the <code>v</code> command: see the section on [https://github.com/JackKelly/rfm_edf_ecomanager/wiki#wiki-Serial_commands Serial commands]).  With <code>LOGGING</code> enabled, the program takes up about 82% of the available flash memory; with <code>LOGGING</code> disabled, the code takes up 69%.
 
-=== Setting up a complete logging system ===
+=== Setting up a complete logging system with related projects ===
+
+The sister project [https://github.com/JackKelly/rfm_ecomanager_logger/ rfm_ecomanager_logger] is a python script which talks to rfm_edf_ecomanager and allows the user to easily pair the system with new sensors as well as to log data to disk.
+
+[https://github.com/JackKelly/powerstats/ powerstats] can then process the data logged by rfm_ecomanager_logger to produce graphs and basic stats.
+
+[https://github.com/JackKelly/babysitter/ babysitter] can monitor the health of rfm_ecomanager_logger.
 
 See [https://github.com/JackKelly/rfm_ecomanager_logger/wiki/Build-a-complete-logging-system "Build a complete logging system"] for a step-by-step guide to building a complete power data logging system using rfm_edf_ecomanager.
 
