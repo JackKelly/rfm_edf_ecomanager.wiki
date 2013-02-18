@@ -104,4 +104,32 @@ Add the following line:
 
   @reboot /usr/local/logger/rfm_ecomanager_logger/lm start > /usr/local/logger/rfm_ecomanager_logger/cron.log 2>&1
 
-  
+=== Optional: send data to a central server using rsync ===
+
+==== Client config ====
+
+  mkdir $LOGGER_BASE_DIR/rsync
+
+Create a rsync.sh file:
+
+  #!/usr/bin/env bash
+
+  # Add timestamp to log file
+  date +%Y-%m-%d\ %k:%M:%S >> /usr/local/logger/rsync/rsync_cron.log
+
+  # Run rsync
+  rsync -avz --password-file=/usr/local/logger/rsync/pass.txt $DATA_DIR/ rsync://USER@SERVER:PORT/USER
+
+Create a <code>pass.txt</code> file with your rsync password.
+
+Finally, add a cron rule to run rsync.sh:
+
+  sudo crontab -e
+
+Add the following line (this will run the script at 6:15am every morning):
+
+  15 6 * * * /usr/local/logger/rsync/rsync.sh > /usr/local/logger/rsync/rsync_cron.log 2>&1
+
+==== Server config ====
+
+
