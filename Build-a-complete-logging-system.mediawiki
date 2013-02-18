@@ -1,17 +1,8 @@
 == Shopping list ==
 
-Prices from Jan 2013.  Prices ex VAT.
-
 === Atom PC with WiFi ===
-(eBuyer quickfind in brackets)
 
-* Intel BOXD2700MUD D2700 2.13GHz 5.1 Channel Audio VGA DVI Mini-ITX Motherboard ([http://www.ebuyer.com/318725-desktop-board-d2700-2-13ghz-1m-box-boxd2700mud 318725]) £48.28 (comes with Intel Adom D2700 on-board and a SATA cable. NOTE: the PowerVR-based GMA3600 on the Atom D2700 is poorly supported on Linux so this Atom motherboard is only appropriate for a headless logging system: don't expect to run a fully-fledged X-windows system)
-* Crucial 1GB DDR3 1333Mhz Memory Module CL9 1.5V Unbuffered Non-ECC ([http://www.ebuyer.com/product/248654 248654]) £4.99
-* Tenda Wireless-N300 PCI Adapter ([http://www.ebuyer.com/product/155641 155641]) £6.65
-* TRAVELSTAR Z5K320 320GB SATA - 2.5IN 7MM 5400RPM HTS543232A7A384 ([http://www.ebuyer.com/product/245062 245062]) £28.75
-* CIT MTX-003B Black ITX Case 300W PSU ([http://www.ebuyer.com/product/247134 247134]) £29.15 (discontinued? Available from other suppliers) (quite a noisy PSU fan and the WiFi PCI card doesn't sit fully in its slot but it seems to work fine)
-* 2.5" to 3.5" HDD adapter
-* Power lead
+For a complete shopping list to build an Atom PC see [http://jack-kelly.com/intel_atom_notes this blog post].  To be honest, a cheap netbook would probably be an easier option from many perspectives.
 
 === Nanode ===
 
@@ -30,27 +21,7 @@ Prices from Jan 2013.  Prices ex VAT.
 * [https://shop.edfenergy.com/Item.aspx?id=540&CategoryID=1 EDF EcoManager Transmitter Plug £12.49]
 * TODO: resistors, diodes, 3.5mm jack
 
-== Installation ==
-
-=== Hardware ===
-
-# Drill a hole in the top of the Atom PC's case lid for the SMA connector (make sure you dust off any remaining metal fragments).
-# Connect the SMA connector to the Nanode's aerial using 50 ohm cable.
-# Build the Atom PC
-
-=== Atom PC build order ===
-
-# Take top off case
-# Remove HDD bracket
-# Fit back plate
-# Fit motherboard
-# Fit WiFi aerial cable
-# Fit WiFi mini PCIe card & connect to aerial cable
-# Fit cables from case to motherboard
-# Fit HDD to bracket and install in case and fit cables
-
-
-=== Software ===
+== Software Installation ==
 
 # Install [http://downloadcenter.intel.com/SearchResult.aspx?lang=eng&ProductFamily=Desktop+Boards&ProductLine=Intel%C2%AE+NM10+Chipset+Family+Boards&ProductProduct=Intel%C2%AE+Desktop+Board+DN2800MT&DownloadType=BIOS latest firmware for DN2800MT]
 # Install Ubuntu Server 64-bit.  Install Open SSH server (which can be done towards the end of the Ubuntu Server installation).
@@ -64,7 +35,7 @@ Prices from Jan 2013.  Prices ex VAT.
 ## <code>sudo reboot</code>
 # Packages to install:
 ## <code>sudo apt-get update && sudo apt-get upgrade</code>
-## <code>sudo apt-get install git python-matplotlib emacs24-nox avrdude wireless-tools wpasupplicant</code> (matplotlib is only required if you plan to use [https://github.com/JackKelly/powerstats powerstats]. emacs is entirely optional. avrdude is only required if you want to be able to program your Nanode from your logging box)
+## <code>sudo apt-get install git python-matplotlib emacs24-nox avrdude wireless-tools wpasupplicant ntp screen</code> (matplotlib is only required if you plan to use [https://github.com/JackKelly/powerstats powerstats]. emacs is entirely optional. avrdude is only required if you want to be able to program your Nanode from your logging box)
 # We'll use a new unix group called <code>data</code> who will be able to write data and update our repositories:
 ## <code>sudo groupadd data</code>
 ## Add yourself to the data group: <code>sudo adduser <USERNAME> data</code>
@@ -85,6 +56,8 @@ Unplug your Nanode and plug it back in and you should have access to it.  If thi
 
 === Install rfm_edf_ecomanager on Nanode (if necessary) ===
 
+This is the embedded C++ code which must be installed on the Nanode for logging purposes.
+
 # <code>cd /usr/local/logging</code>
 # <code>git clone git://github.com/JackKelly/rfm_edf_ecomanager.git</code>
 # [https://github.com/JackKelly/rfm_edf_ecomanager/wiki#wiki-Uploading_precompiled_hex_file Upload pre-compiled hex file]
@@ -104,16 +77,11 @@ rfm_ecomanager_logger provides a bash script called <code>lm</code> which provid
 <code>sudo emacs /etc/environment</code>
 
 Add the following lines to the top of the file:
-  RFM_ECOMANAGER_LOGGER_DIR="/usr/local/logging/rfm_ecomanager_logger"
-  POWERSTATS_DIR="/usr/local/logging/powerstats"
-  BABYSITTER_DIR="/usr/local/logging/babysitter"
-  RFM_EDF_ECOMANAGER_DIR="/usr/local/logging/rfm_edf_ecomanager"
-  SND_CARD_POWER_METER_DIR="/usr/local/logging/snd_card_power_meter"
+  LOGGER_BASE_DIR="/usr/local/logging"
   DATA_DIR="/data"
 
 And add $RFM_ECOMANAGER_LOGGER_DIR to PATH so PATH looks something like this:
   PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/usr/local/logging/rfm_ecomanager_logger"
-
 
 
 === Optional: setup babysitter to monitor logger ===
@@ -123,6 +91,17 @@ Optional. [https://github.com/JackKelly/babysitter babysitter] is used for keepi
 # <code>git clone git://github.com/JackKelly/babysitter.git</code> 
 
 === Optional: setup powerstats ===
+
 Optional. [https://github.com/JackKelly/powerstats powerstats] is used for creating useful statistics describing the data logged by rfm_ecomanager_logger and for drawing graphs
 
-* <code>git clone git://github.com/JackKelly/powerstats.git</code> 
+* <code>git clone git://github.com/JackKelly/powerstats.git</code>
+
+=== Optional: start logging when system restarts ===
+
+  sudo crontab -e
+
+Add the following line:
+
+  @reboot /usr/local/logger/rfm_ecomanager_logger/lm start > /usr/local/logger/rfm_ecomanager_logger/cron.log 2>&1
+
+  
