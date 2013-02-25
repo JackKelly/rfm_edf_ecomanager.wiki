@@ -117,13 +117,14 @@ The code sends received data over the serial port in simple JSON format like thi
 
  {"type": "tx", "id": 2431, "t": 29048, "sensors": {"1": 0, "2": 0}}
  {"type": "tx", "id": 2339, "t": 31920, "sensors": {"1": 316}}
- {"type": "trx", "id": 2200180225, "t": 40274, "sensors": {"1": 0}, "state": 0}
+ {"type": "trx", "id": 2200180225, "t": 40274, "sensors": {"1": 0}, "state": 0, "reply_to_poll": 1}
 
 * <code>type</code> is type of wireless transmitter. It can take two values: <code>tx</code> or <code>trx</code>
 * <code>id</code> is the radio ID of the transmitter
 * <code>t</code> is the time in milliseconds when the first byte of the packet arrives. The time is the number of milliseconds since the Nanode was powered on (but note that the ATMEGA's clock isn't very accurate because <code>millis()</code> stops counting when interrupts are disabled e.g. while an interrupt service routine is running; hence this clock falls behind quite rapidly)
 * <code>sensors</code> is the reported power consumption in watts for sensor each sensor connected to the transmitter (the Current Cost Sensable TX can accept up to 3 CT clamps). Sensor indices start from 1 not 0.
 * <code>state</code> is the state reported by EDF IAMs (1 == on; 0 == off).
+* <code>reply_to_poll</code> indicates whether this data packet was the response to a poll request or not.  If it wasn't a reply to a poll request then it must have been due to the power button on the IAM being manually pressed.
 
 == Serial commands ==
 
