@@ -214,7 +214,7 @@ Please note that my ultimate aim is to produce a data logging system suitable fo
 
 == RF legal issues ==
 
-* The 433MHz ISM band is only legal in [[http://en.wikipedia.org/wiki/International_Telecommunication_Union_region ITU Region 1]] (which excludes the Americas!)
+* The 433MHz ISM band is only legal in [http://en.wikipedia.org/wiki/International_Telecommunication_Union_region ITU Region 1] (which excludes the Americas!)
 * Some countries impose restrictions on RF duty cycle for the 433MHz band.  Please check your country's regulations to make sure you are not violating these rules!  Please note that the code's license states that the author of the code is not liable for any legal issues arising the code's use.
 
 == Acknowledgements & further reading ==
@@ -222,7 +222,7 @@ Please note that my ultimate aim is to produce a data logging system suitable fo
 * A massive thank you to Graham Murphy, Matt Thorpe and Paul Cooper who helped to decode the Current Cost and EDF RF protocols.
 * Many thanks to the good folks who wrote [https://github.com/jcw/jeelib JeeLib] as it provided lots of help.
 * As did [https://sites.google.com/site/qeewiki/books/avr-guide/spi this tutorial on SPI on AVR devices].
-* If you want an indepth insight into the RFM01 then read the [http://www.hoperf.com/upload/rf/RFM12B.pdf RFM12B.pdf manual] BEFORE or INSTEAD OF [http://www.hoperf.com/upload/rf/RF12B_code.pdf RFM12B_code.pdf] as the latter has far less detail. The only advantage of the RFM12B_code.pdf is that it contains a code example in C.
+* If you want an in-depth insight into the RFM01 then read the [http://www.hoperf.com/upload/rf/RFM12B.pdf RFM12B.pdf manual] BEFORE or INSTEAD OF [http://www.hoperf.com/upload/rf/RF12B_code.pdf RFM12B_code.pdf] as the latter has far less detail. The only advantage of the RFM12B_code.pdf is that it contains a code example in C.
 * For more details please see [http://jack-kelly.com/taxonomy/term/121 the CurrentCost category on my blog].
 
 == Known issues ==
