@@ -212,6 +212,11 @@ Please note that my ultimate aim is to produce a data logging system suitable fo
 ** lowercase_with_underscores for variables and functions
 ** Use 4 spaces for indentation (not tabs)
 
+== RF legal issues ==
+
+* The 433MHz ISM band is only legal in [[http://en.wikipedia.org/wiki/International_Telecommunication_Union_region ITU Region 1]] (which excludes the Americas!)
+* Some countries impose restrictions on RF duty cycle for the 433MHz band.  Please check your country's regulations to make sure you are not violating these rules!  Please note that the code's license states that the author of the code is not liable for any legal issues arising the code's use.
+
 == Acknowledgements & further reading ==
 
 * A massive thank you to Graham Murphy, Matt Thorpe and Paul Cooper who helped to decode the Current Cost and EDF RF protocols.
