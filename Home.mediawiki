@@ -221,6 +221,7 @@ Please note that my ultimate aim is to produce a data logging system suitable fo
 
 * A massive thank you to Graham Murphy, Matt Thorpe and Paul Cooper who helped to decode the Current Cost and EDF RF protocols.
 * Many thanks to the good folks who wrote [https://github.com/jcw/jeelib JeeLib] as it provided lots of help.
+* Of course, I am hugely indebted to [http://sustburbia.blogspot.co.uk/ Ken Boak] and his collaborators for creating the [http://www.nanode.eu/ Nanode].
 * As did [https://sites.google.com/site/qeewiki/books/avr-guide/spi this tutorial on SPI on AVR devices].
 * If you want an in-depth insight into the RFM01 then read the [http://www.hoperf.com/upload/rf/RFM12B.pdf RFM12B.pdf manual] BEFORE or INSTEAD OF [http://www.hoperf.com/upload/rf/RF12B_code.pdf RFM12B_code.pdf] as the latter has far less detail. The only advantage of the RFM12B_code.pdf is that it contains a code example in C.
 * For more details please see [http://jack-kelly.com/taxonomy/term/121 the CurrentCost category on my blog].
